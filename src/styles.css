@@ -11,32 +11,14 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
- */
-
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
+  --radius-xl: calc(var(--radius) + 2px);
+  --radius-2xl: calc(var(--radius) + 6px);
+  --radius-3xl: calc(var(--radius) + 10px);
+  --radius-4xl: calc(var(--radius) + 14px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -70,61 +52,55 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --color-primary-glow: var(--primary-glow);
   --color-brand-cyan: var(--brand-cyan);
-  --color-brand-violet: var(--brand-violet);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-glass: var(--glass);
   --color-glass-strong: var(--glass-strong);
   --color-glass-border: var(--glass-border);
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
 /*
- * Fixed Dark + Cyan palette.
+ * Fixed Dark + Cyan palette (#05080f obsidian base + #22d3ee cyan accent).
  */
 :root {
   color-scheme: dark;
-  --radius: 1.125rem;
-  --background: oklch(0.177 0.034 269.6);
-  --foreground: oklch(0.935 0.016 274.8);
-  --card: oklch(1 0 0 / 8%);
-  --card-foreground: oklch(0.935 0.016 274.8);
-  --popover: oklch(0.2 0.04 269.6 / 92%);
-  --popover-foreground: oklch(0.935 0.016 274.8);
-  --primary: oklch(0.797 0.134 211.5);
-  --primary-glow: color-mix(in oklab, var(--primary) 72%, oklch(0.86 0.11 205));
-  --primary-foreground: oklch(0.177 0.034 269.6);
-  --secondary: oklch(1 0 0 / 8%);
-  --secondary-foreground: oklch(0.935 0.016 274.8);
-  --muted: oklch(1 0 0 / 6%);
-  --muted-foreground: oklch(0.72 0.04 273);
-  --accent: oklch(1 0 0 / 10%);
-  --accent-foreground: oklch(0.935 0.016 274.8);
-  --destructive: oklch(0.72 0.17 20);
-  --destructive-foreground: oklch(0.177 0.034 269.6);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 16%);
+  --radius: 0.625rem;
+  --background: oklch(0.135 0.02 258);
+  --foreground: oklch(0.94 0.01 255);
+  --card: oklch(0.175 0.022 258 / 74%);
+  --card-foreground: oklch(0.94 0.01 255);
+  --popover: oklch(0.155 0.022 258 / 94%);
+  --popover-foreground: oklch(0.94 0.01 255);
+  --primary: oklch(0.815 0.138 208);
+  --primary-foreground: oklch(0.135 0.02 258);
+  --secondary: oklch(1 0 0 / 7%);
+  --secondary-foreground: oklch(0.94 0.01 255);
+  --muted: oklch(1 0 0 / 5%);
+  --muted-foreground: oklch(0.69 0.025 255);
+  --accent: oklch(1 0 0 / 8%);
+  --accent-foreground: oklch(0.95 0.01 255);
+  --destructive: oklch(0.71 0.17 20);
+  --destructive-foreground: oklch(0.135 0.02 258);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
   --ring: var(--primary);
-  --brand-cyan: oklch(0.797 0.134 211.5);
-  --brand-violet: oklch(0.709 0.159 293.5);
-  --success: oklch(0.773 0.153 163.2);
-  --warning: oklch(0.83 0.14 80);
-  --glass: oklch(1 0 0 / 8%);
-  --glass-strong: oklch(0.22 0.044 269.2 / 78%);
-  --glass-border: oklch(1 0 0 / 12%);
-  --shadow-soft: 0 18px 50px -24px oklch(0 0 0 / 70%);
-  --shadow-glow: 0 18px 50px -20px color-mix(in oklab, var(--primary) 60%, transparent);
-  --blob-opacity: 0.16;
+  --brand-cyan: oklch(0.815 0.138 208);
+  --success: oklch(0.77 0.15 163);
+  --warning: oklch(0.82 0.135 82);
+  --glass: oklch(0.17 0.022 258 / 68%);
+  --glass-strong: oklch(0.15 0.022 258 / 88%);
+  --glass-border: oklch(1 0 0 / 10%);
+  --shadow-soft: 0 12px 32px -18px oklch(0 0 0 / 75%);
   --chart-1: var(--primary);
   --chart-2: var(--brand-cyan);
-  --chart-3: var(--brand-violet);
+  --chart-3: oklch(0.68 0.1 215);
   --chart-4: var(--success);
   --chart-5: var(--warning);
-  --sidebar: oklch(0.2 0.04 269.6);
-  --sidebar-foreground: oklch(0.935 0.016 274.8);
+  --sidebar: oklch(0.16 0.022 258);
+  --sidebar-foreground: oklch(0.94 0.01 255);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
   --sidebar-accent: var(--accent);
@@ -150,16 +126,16 @@
   }
 
   ::selection {
-    background-color: color-mix(in oklab, var(--primary) 40%, transparent);
+    background-color: color-mix(in oklab, var(--primary) 35%, transparent);
   }
 }
 
-/* Glass panel: translucent fill, 16px blur, 1px soft border, 18px radius. */
+/* Restrained translucent surface: subtle backdrop blur, hairline border, crisp 12px radius. */
 @utility glass {
   background-color: var(--glass);
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--glass-border);
-  border-radius: 18px;
+  border-radius: 12px;
   box-shadow: var(--shadow-soft);
 }
 
@@ -167,34 +143,11 @@
   background-color: var(--glass-strong);
   backdrop-filter: blur(16px);
   border: 1px solid var(--glass-border);
-  border-radius: 18px;
+  border-radius: 12px;
   box-shadow: var(--shadow-soft);
 }
 
-@utility text-gradient {
-  background-image: linear-gradient(120deg, oklch(0.93 0.06 205), var(--primary) 50%, oklch(0.7 0.15 222));
-  background-clip: text;
-  color: transparent;
-}
-
-@utility bg-gradient-brand {
-  background-image: linear-gradient(135deg, var(--primary), var(--primary-glow));
-}
-
-@utility card-lift {
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
-  &:hover,
-  &:focus-within {
-    transform: translateY(-4px);
-    border-color: color-mix(in oklab, var(--primary) 55%, transparent);
-    box-shadow: var(--shadow-glow), var(--shadow-soft);
-  }
-}
-
-/* Fixed page backdrop: dark cyan base with blurred background artwork and soft cyan glow blobs. */
+/* Fixed page backdrop: obsidian ground + low-blur artwork + clean gradient scrim. */
 .app-backdrop {
   position: fixed;
   inset: 0;
@@ -204,29 +157,21 @@
   background-color: var(--background);
 }
 
-.app-blob {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(90px);
-  opacity: var(--blob-opacity);
-  animation: blob-float 22s ease-in-out infinite;
-}
-
 .reveal {
   transition:
-    opacity 0.6s ease,
-    transform 0.6s ease;
+    opacity 0.35s ease,
+    transform 0.35s ease;
 }
 .reveal[data-reveal="hidden"] {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(10px);
 }
 
 .skeleton-shimmer {
   background-image: linear-gradient(
     90deg,
     var(--muted) 0%,
-    color-mix(in oklab, var(--foreground) 14%, transparent) 50%,
+    color-mix(in oklab, var(--foreground) 12%, transparent) 50%,
     var(--muted) 100%
   );
   background-size: 200% 100%;
@@ -242,29 +187,6 @@
   vertical-align: -0.15em;
   background-color: var(--primary);
   animation: caret-blink 0.9s steps(1) infinite;
-}
-
-@keyframes gradient-drift {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-@keyframes blob-float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  33% {
-    transform: translate3d(6vw, -4vh, 0) scale(1.12);
-  }
-  66% {
-    transform: translate3d(-5vw, 5vh, 0) scale(0.92);
-  }
 }
 
 @keyframes shimmer {
@@ -283,8 +205,6 @@
   html {
     scroll-behavior: auto;
   }
-  .app-backdrop,
-  .app-blob,
   .skeleton-shimmer,
   .typing-caret::after {
     animation: none;
@@ -295,32 +215,5 @@
   .reveal[data-reveal="hidden"] {
     opacity: 1;
     transform: none;
-  }
-}
-
-/* Print: only the lookup result, on plain paper colours. */
-@media print {
-  body * {
-    visibility: hidden;
-  }
-  .print-area,
-  .print-area * {
-    visibility: visible;
-  }
-  .print-area {
-    position: fixed;
-    inset: 0 0 auto 0;
-    padding: 24px;
-    background: oklch(1 0 0);
-    color: oklch(0.2 0 0);
-    border: 0;
-    box-shadow: none;
-    backdrop-filter: none;
-  }
-  .print-area * {
-    color: oklch(0.2 0 0);
-  }
-  .print-hide {
-    display: none;
   }
 }

@@ -16,11 +16,10 @@ function draw(canvas: HTMLCanvasElement, bars: readonly ChartBar[]) {
 
   const styles = getComputedStyle(document.documentElement);
   const token = (name: string, fallback: string) => styles.getPropertyValue(name).trim() || fallback;
-  const primary = token("--primary", "#6c7cff");
-  const cyan = token("--brand-cyan", "#22d3ee");
+  const primary = token("--primary", "#22d3ee");
   const muted = token("--muted-foreground", "#8b93b0");
   const text = token("--foreground", "#e6e9f5");
-  const grid = token("--glass-border", "rgba(255,255,255,0.12)");
+  const grid = token("--glass-border", "rgba(255,255,255,0.10)");
 
   const pad = { top: 22, right: 8, bottom: 30, left: 26 };
   const plotWidth = width - pad.left - pad.right;
@@ -29,7 +28,7 @@ function draw(canvas: HTMLCanvasElement, bars: readonly ChartBar[]) {
   const max = Math.ceil(Math.max(4, ...bars.map((bar) => bar.value)) / 4) * 4;
   const steps = 4;
 
-  ctx.font = "11px Inter, system-ui, sans-serif";
+  ctx.font = '11px "JetBrains Mono", ui-monospace, monospace';
   ctx.textBaseline = "middle";
   for (let step = 0; step <= steps; step += 1) {
     const y = pad.top + plotHeight - (plotHeight * step) / steps;
@@ -52,12 +51,9 @@ function draw(canvas: HTMLCanvasElement, bars: readonly ChartBar[]) {
     const barHeight = (plotHeight * bar.value) / max;
     const y = pad.top + plotHeight - barHeight;
     if (bar.value > 0) {
-      const fill = ctx.createLinearGradient(0, y, 0, pad.top + plotHeight);
-      fill.addColorStop(0, cyan);
-      fill.addColorStop(1, primary);
-      ctx.fillStyle = fill;
+      ctx.fillStyle = primary;
       ctx.beginPath();
-      ctx.roundRect(x, y, barWidth, barHeight, [6, 6, 0, 0]);
+      ctx.roundRect(x, y, barWidth, barHeight, [4, 4, 0, 0]);
       ctx.fill();
       ctx.fillStyle = text;
       ctx.fillText(String(bar.value), x + barWidth / 2, y - 9);

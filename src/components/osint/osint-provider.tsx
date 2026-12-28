@@ -4,10 +4,14 @@ import type { ReactNode } from "react";
 import { activeStamps, checkRate, RATE_LIMIT, RATE_WINDOW_MS } from "@/lib/osint/rate-limit";
 import {
   DEFAULT_PREFS,
+  isValidAccessKey,
+  loadAccessKey,
   loadPrefs,
   recordSearch as addSearch,
+  saveAccessKey,
   savePrefs,
   toggleFavorite as flipFavorite,
+  UNLIMITED_ACCESS_KEY,
   type Prefs,
 } from "@/lib/osint/storage";
 import type { ToolId } from "@/lib/osint/tools";
@@ -28,6 +32,10 @@ type OsintContextValue = {
   setPaletteOpen: (open: boolean) => void;
   rateRemaining: number;
   consumeRate: () => { allowed: boolean; retryInSec: number };
+  /** True when the N1LUX unlimited access key is active on this device. */
+  unlimited: boolean;
+  activateAccessKey: (key: string) => boolean;
+  deactivateAccessKey: () => void;
 };
 
 const OsintContext = createContext<OsintContextValue | null>(null);
@@ -38,11 +46,13 @@ export function OsintProvider({ children }: { children: ReactNode }) {
   const [launch, setLaunch] = useState<Launch | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [rateRemaining, setRateRemaining] = useState(RATE_LIMIT);
+  const [unlimited, setUnlimited] = useState(false);
   const stamps = useRef<number[]>([]);
   const timers = useRef(new Set<number>());
 
   useEffect(() => {
     setPrefs(loadPrefs());
+    setUnlimited(loadAccessKey() === UNLIMITED_ACCESS_KEY);
     setHydrated(true);
     const pending = timers.current;
     return () => {
@@ -103,6 +113,18 @@ export function OsintProvider({ children }: { children: ReactNode }) {
     return { allowed: result.allowed, retryInSec: result.retryInSec };
   }, []);
 
+  const activateAccessKey = useCallback((key: string): boolean => {
+    if (!isValidAccessKey(key)) return false;
+    saveAccessKey(UNLIMITED_ACCESS_KEY);
+    setUnlimited(true);
+    return true;
+  }, []);
+
+  const deactivateAccessKey = useCallback(() => {
+    saveAccessKey("");
+    setUnlimited(false);
+  }, []);
+
   const value = useMemo<OsintContextValue>(
     () => ({
       hydrated,
@@ -117,6 +139,9 @@ export function OsintProvider({ children }: { children: ReactNode }) {
       setPaletteOpen,
       rateRemaining,
       consumeRate,
+      unlimited,
+      activateAccessKey,
+      deactivateAccessKey,
     }),
     [
       hydrated,
@@ -130,6 +155,9 @@ export function OsintProvider({ children }: { children: ReactNode }) {
       paletteOpen,
       rateRemaining,
       consumeRate,
+      unlimited,
+      activateAccessKey,
+      deactivateAccessKey,
     ],
   );
 

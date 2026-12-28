@@ -193,10 +193,10 @@ function ProfilePage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-4xl px-4 pb-16 pt-14 sm:px-6">
-        <div className="grid gap-6 lg:grid-cols-2" aria-hidden>
-          <div className="skeleton-shimmer h-72 rounded-[18px]" />
-          <div className="skeleton-shimmer h-72 rounded-[18px]" />
+      <div className="mx-auto max-w-4xl px-4 pb-16 pt-12 sm:px-6">
+        <div className="grid gap-5 lg:grid-cols-2" aria-hidden>
+          <div className="skeleton-shimmer h-72 rounded-xl" />
+          <div className="skeleton-shimmer h-72 rounded-xl" />
         </div>
       </div>
     );
@@ -205,9 +205,9 @@ function ProfilePage() {
   if (user === null) {
     return (
       <div className="mx-auto max-w-md px-4 pb-16 pt-16 sm:px-6 sm:pt-24">
-        <div className="glass p-6 text-center sm:p-8">
-          <span className="mx-auto inline-flex size-12 items-center justify-center rounded-2xl bg-primary/15 text-primary">
-            <UserIcon className="size-6" aria-hidden />
+        <div className="glass-strong p-6 text-center sm:p-8">
+          <span className="mx-auto inline-flex size-11 items-center justify-center rounded-lg border border-glass-border bg-secondary text-primary">
+            <UserIcon className="size-5" aria-hidden />
           </span>
           <h1 className="mt-4 text-2xl font-bold tracking-tight">Sign in to view your profile</h1>
           <p className="mt-2 text-sm text-muted-foreground">
@@ -215,12 +215,12 @@ function ProfilePage() {
             bonus coins every day.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-2">
-            <Button asChild className="rounded-xl bg-gradient-brand">
+            <Button asChild className="rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
               <Link to="/login" search={{ redirect: "/profile" }}>
                 Sign in
               </Link>
             </Button>
-            <Button asChild variant="outline" className="rounded-xl border-glass-border bg-glass">
+            <Button asChild variant="outline" className="rounded-lg border-glass-border bg-secondary">
               <Link to="/login" search={{ mode: "signup", redirect: "/profile" }}>
                 Create account
               </Link>
@@ -236,10 +236,11 @@ function ProfilePage() {
   const hasCustomAvatar = typeof profile?.avatar_path === "string" && profile.avatar_path !== "";
 
   return (
-    <div className="mx-auto max-w-4xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="mx-auto max-w-4xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-glass-border pb-6">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Profile & Coins</h1>
+          <p className="font-mono text-xs uppercase tracking-wider text-primary">Account ledger</p>
+          <h1 className="mt-1 text-3xl font-bold tracking-tight">Profile & Coins</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Manage your name, photo, password, and single coin balance.
           </p>
@@ -248,26 +249,26 @@ function ProfilePage() {
           type="button"
           variant="outline"
           onClick={handleSignOut}
-          className="rounded-xl border-glass-border bg-glass"
+          className="rounded-lg border-glass-border bg-secondary"
         >
           <LogOut aria-hidden />
           Sign out
         </Button>
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        <section className="glass p-6" aria-labelledby="profile-card-heading">
-          <h2 id="profile-card-heading" className="text-lg font-semibold">
+      <div className="mt-6 grid gap-5 lg:grid-cols-2">
+        <section className="rounded-xl border border-glass-border bg-card p-6" aria-labelledby="profile-card-heading">
+          <h2 id="profile-card-heading" className="text-base font-semibold">
             Profile
           </h2>
-          <p className="mt-1 text-xs text-muted-foreground">
-            Signed in via {providerLabel} · {user.email}
+          <p className="mt-1 font-mono text-xs text-muted-foreground">
+            {providerLabel} · {user.email}
           </p>
 
           <div className="mt-5 flex flex-wrap items-center gap-4">
-            <Avatar className="size-20 border border-glass-border">
+            <Avatar className="size-18 rounded-xl border border-glass-border">
               {avatarUrl !== null && <AvatarImage src={avatarUrl} alt={displayName} />}
-              <AvatarFallback className="bg-primary/15 text-lg font-semibold text-primary">
+              <AvatarFallback className="rounded-xl bg-primary/15 text-base font-semibold text-primary">
                 {initials}
               </AvatarFallback>
             </Avatar>
@@ -287,7 +288,7 @@ function ProfilePage() {
                 size="sm"
                 disabled={uploadingPhoto}
                 onClick={() => fileInputRef.current?.click()}
-                className="rounded-xl border-glass-border bg-glass"
+                className="rounded-lg border-glass-border bg-secondary"
               >
                 <Camera aria-hidden />
                 {uploadingPhoto ? "Saving photo..." : "Upload photo"}
@@ -299,7 +300,7 @@ function ProfilePage() {
                   size="sm"
                   disabled={uploadingPhoto}
                   onClick={handleRemovePhoto}
-                  className="rounded-xl text-muted-foreground hover:text-destructive"
+                  className="rounded-lg text-muted-foreground hover:text-destructive"
                 >
                   <Trash2 aria-hidden />
                   Remove
@@ -320,44 +321,44 @@ function ProfilePage() {
                 value={nameInput}
                 onChange={(event) => setNameInput(event.target.value)}
                 placeholder="Your name"
-                className="h-11 rounded-xl bg-glass"
+                className="h-10 rounded-lg bg-secondary"
               />
             </div>
             <Button
               type="submit"
               disabled={savingName}
-              className="h-10 justify-self-start rounded-xl bg-gradient-brand px-5"
+              className="h-9 justify-self-start rounded-lg bg-primary px-4 text-primary-foreground hover:bg-primary/90"
             >
               {savingName ? "Saving..." : "Save name"}
             </Button>
           </form>
         </section>
 
-        <section className="glass flex flex-col justify-between p-6" aria-labelledby="coins-card-heading">
+        <section className="flex flex-col justify-between rounded-xl border border-glass-border bg-card p-6" aria-labelledby="coins-card-heading">
           <div>
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h2 id="coins-card-heading" className="text-lg font-semibold">
+                <h2 id="coins-card-heading" className="text-base font-semibold">
                   Coin balance
                 </h2>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  {LOOKUP_COIN_COST} coin per lookup · {SIGNUP_BONUS_COINS} sign-up bonus
+                <p className="mt-1 font-mono text-xs text-muted-foreground">
+                  {LOOKUP_COIN_COST} coin/lookup · {SIGNUP_BONUS_COINS} sign-up bonus
                 </p>
               </div>
-              <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-warning/10">
-                <CoinIcon className="w-8" />
-              </span>
+              <CoinIcon className="w-8" />
             </div>
 
-            <div className="mt-5 rounded-2xl border border-glass-border bg-glass p-5">
-              <p className="text-xs uppercase tracking-wider text-muted-foreground">Available balance</p>
-              <p className="mt-1 text-4xl font-bold tracking-tight">
-                {coins} <span className="text-lg font-medium text-muted-foreground">Coins</span>
+            <div className="mt-5 rounded-lg border border-glass-border bg-background/50 p-4">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                Available balance
+              </p>
+              <p className="mt-1 text-4xl font-bold tracking-tight tabular-nums">
+                {coins} <span className="text-base font-medium text-muted-foreground">Coins</span>
               </p>
             </div>
           </div>
 
-          <div className="mt-5 rounded-2xl border border-glass-border bg-glass p-4">
+          <div className="mt-5 rounded-lg border border-glass-border bg-background/50 p-4">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-sm font-medium">Daily bonus (+{DAILY_BONUS_COINS} coins)</p>
@@ -373,8 +374,8 @@ function ProfilePage() {
                 onClick={handleClaimBonus}
                 className={
                   dailyBonusAvailable
-                    ? "shrink-0 rounded-xl bg-gradient-brand"
-                    : "shrink-0 rounded-xl"
+                    ? "shrink-0 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90"
+                    : "shrink-0 rounded-lg"
                 }
                 variant={dailyBonusAvailable ? "default" : "secondary"}
               >
@@ -389,10 +390,10 @@ function ProfilePage() {
           </div>
         </section>
 
-        <section className="glass p-6" aria-labelledby="security-card-heading">
+        <section className="rounded-xl border border-glass-border bg-card p-6" aria-labelledby="security-card-heading">
           <div className="flex items-center gap-2.5">
-            <KeyRound className="size-5 text-primary" aria-hidden />
-            <h2 id="security-card-heading" className="text-lg font-semibold">
+            <KeyRound className="size-4 text-primary" aria-hidden />
+            <h2 id="security-card-heading" className="text-base font-semibold">
               Change password
             </h2>
           </div>
@@ -412,7 +413,7 @@ function ProfilePage() {
                 value={newPassword}
                 onChange={(event) => setNewPassword(event.target.value)}
                 placeholder="At least 6 characters"
-                className="h-11 rounded-xl bg-glass"
+                className="h-10 rounded-lg bg-secondary"
               />
             </div>
 
@@ -427,14 +428,14 @@ function ProfilePage() {
                 value={confirmPassword}
                 onChange={(event) => setConfirmPassword(event.target.value)}
                 placeholder="Re-enter new password"
-                className="h-11 rounded-xl bg-glass"
+                className="h-10 rounded-lg bg-secondary"
               />
             </div>
 
             {passwordError !== null && (
               <p
                 role="alert"
-                className="rounded-xl border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive"
+                className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive"
               >
                 {passwordError}
               </p>
@@ -444,22 +445,22 @@ function ProfilePage() {
               type="submit"
               disabled={savingPassword}
               variant="secondary"
-              className="mt-1 h-10 justify-self-start rounded-xl px-5"
+              className="mt-1 h-9 justify-self-start rounded-lg px-4"
             >
               {savingPassword ? "Updating..." : "Update password"}
             </Button>
           </form>
         </section>
 
-        <section className="glass p-6" aria-labelledby="packs-card-heading">
+        <section className="rounded-xl border border-glass-border bg-card p-6" aria-labelledby="packs-card-heading">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
-              <Package className="size-5 text-primary" aria-hidden />
-              <h2 id="packs-card-heading" className="text-lg font-semibold">
+              <Package className="size-4 text-primary" aria-hidden />
+              <h2 id="packs-card-heading" className="text-base font-semibold">
                 Coin packs
               </h2>
             </div>
-            <span className="inline-flex items-center gap-1 rounded-full border border-glass-border bg-glass px-2.5 py-0.5 text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-1 rounded-md border border-glass-border bg-secondary px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
               <Lock className="size-3" aria-hidden />
               Coming next
             </span>
@@ -468,17 +469,17 @@ function ProfilePage() {
             Pack purchases will go live once payment setup and pack prices are added.
           </p>
 
-          <ul className="mt-5 grid gap-2.5">
+          <ul className="mt-5 divide-y divide-glass-border rounded-lg border border-glass-border bg-background/40">
             {PLANNED_COIN_PACKS.map((pack) => (
               <li
                 key={pack.id}
-                className="flex items-center justify-between gap-3 rounded-xl border border-glass-border bg-glass px-4 py-3 opacity-85"
+                className="flex items-center justify-between gap-3 px-4 py-3 opacity-85"
               >
                 <div>
                   <p className="text-sm font-medium">{pack.name}</p>
                   <p className="text-xs text-muted-foreground">{pack.bonusLabel}</p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-warning/30 bg-warning/10 px-3 py-1 text-xs font-semibold text-warning">
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-xs font-semibold tabular-nums text-primary">
                   <CoinIcon className="w-4 text-[10px]" animate={false} />
                   {pack.coins}
                 </span>

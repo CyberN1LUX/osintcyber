@@ -7,12 +7,12 @@ export const Route = createFileRoute("/disclaimer")({
       {
         name: "description",
         content:
-          "N1LUX OSINT is for educational and demo purposes only. All results are sample data and describe no real person or record.",
+          "Usage guidelines, data sources, and legal boundaries for N1LUX OSINT.",
       },
       { property: "og:title", content: "Disclaimer | N1LUX OSINT" },
       {
         property: "og:description",
-        content: "For educational and demo purposes only. All results are sample data.",
+        content: "Usage guidelines, data sources, and legal boundaries for N1LUX OSINT.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -23,35 +23,41 @@ export const Route = createFileRoute("/disclaimer")({
 
 const SECTIONS = [
   {
-    title: "For educational/demo purposes only",
-    body: "N1LUX OSINT exists to demonstrate an interface. It is not a lookup service and gives no real information about any person, number, document, vehicle, device or website.",
+    title: "Authorized and lawful use only",
+    body: "Use N1LUX OSINT strictly for authorized verification, security research, or self-lookup purposes. Querying personal records to stalk, harass, dox, or defraud any individual is prohibited.",
   },
   {
-    title: "All results are sample data",
-    body: "Every name, carrier, address, date and status shown in a result is invented and stored inside the app. Any resemblance to a real person or record is coincidental.",
+    title: "Live endpoints vs. sandbox tools",
+    body: "Tools marked LIVE send your query to connected backend services and return real JSON responses. Tools marked SANDBOX return local built-in sample records and make no external requests.",
   },
   {
-    title: "Nothing you type leaves your browser",
-    body: "Values you enter are used only to pick a sample result. Favorites and recent searches are saved in this browser and can be cleared from the dashboard at any time.",
+    title: "History and device storage",
+    body: "Recent search queries, tool usage counts, and favorites are stored locally in your browser and can be cleared anytime from the Dashboard. Profile details and coin balances are stored on your account.",
   },
   {
-    title: "Respect privacy and the law",
-    body: "Looking up someone's personal details without a lawful reason and their consent can be illegal. Do not use this demo, or anything modelled on it, to track, profile or harass anyone.",
+    title: "Accuracy and availability",
+    body: "Upstream public and carrier endpoints may throttle, return partial fields, or go offline without notice. Always verify critical information against primary official records.",
   },
 ];
 
 function Disclaimer() {
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-8 pt-16 sm:px-6 sm:pt-24">
-      <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Disclaimer</h1>
-      <p className="mt-5 text-lg text-muted-foreground">
-        Please read this before using the tools in N1LUX OSINT.
-      </p>
+    <div className="mx-auto max-w-3xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
+      <div className="border-b border-glass-border pb-6">
+        <p className="font-mono text-xs uppercase tracking-wider text-primary">Usage policy</p>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Disclaimer</h1>
+        <p className="mt-3 text-sm text-muted-foreground sm:text-base">
+          Operational scope and acceptable-use boundaries for N1LUX OSINT.
+        </p>
+      </div>
 
-      <div className="mt-10 grid gap-4">
-        {SECTIONS.map((section) => (
-          <section key={section.title} className="glass p-6">
-            <h2 className="text-lg font-semibold">{section.title}</h2>
+      <div className="mt-8 divide-y divide-glass-border rounded-xl border border-glass-border bg-card">
+        {SECTIONS.map((section, index) => (
+          <section key={section.title} className="px-5 py-5">
+            <h2 className="flex items-center gap-2.5 text-base font-semibold">
+              <span className="font-mono text-xs text-primary">0{index + 1}</span>
+              {section.title}
+            </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{section.body}</p>
           </section>
         ))}
@@ -59,9 +65,9 @@ function Disclaimer() {
 
       <Link
         to="/"
-        className="mt-8 inline-flex rounded-xl bg-gradient-brand px-4 py-2 text-sm font-medium text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="mt-6 inline-flex rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
-        Back to the tools
+        Back to directory
       </Link>
     </div>
   );

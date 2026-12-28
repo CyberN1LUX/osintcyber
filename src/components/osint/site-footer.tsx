@@ -7,7 +7,7 @@ const footerLink =
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 px-3 pb-6 sm:px-6 print-hide">
+    <footer className="mt-24 px-3 pb-6 sm:px-6">
       <div className="glass mx-auto flex max-w-6xl flex-col gap-6 p-6 md:flex-row md:items-center md:justify-between">
         <div className="min-w-0">
           <div className="flex items-center gap-2">

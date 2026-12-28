@@ -7,36 +7,70 @@ import { useOsint } from "./osint-provider";
 export function ToolCard({ tool }: { tool: Tool }) {
   const { prefs, toggleFavorite, openTool } = useOsint();
   const favorite = prefs.favorites.includes(tool.id);
+  const isLive = tool.live === true;
   const Icon = tool.icon;
 
   return (
-    <article className="glass card-lift group relative flex h-full flex-col p-5">
+    <article
+      className={cn(
+        "group relative flex h-full flex-col rounded-xl border border-glass-border bg-card p-4 transition-colors",
+        isLive ? "hover:border-primary/50" : "hover:border-foreground/20",
+      )}
+    >
       <button
         type="button"
         onClick={() => toggleFavorite(tool.id)}
         aria-pressed={favorite}
         aria-label={favorite ? `Remove ${tool.name} from favorites` : `Add ${tool.name} to favorites`}
-        className="absolute right-3 top-3 z-10 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+        className="absolute right-3 top-3 z-10 inline-flex size-8 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
       >
-        <Star className={cn("size-4", favorite && "fill-warning text-warning")} />
+        <Star className={cn("size-3.5", favorite && "fill-warning text-warning")} />
       </button>
 
       <button
         type="button"
         onClick={() => openTool(tool.id)}
-        className="flex flex-1 cursor-pointer flex-col items-start rounded-[14px] text-left after:absolute after:inset-0 after:rounded-[18px] focus-visible:outline-hidden focus-visible:after:outline-2 focus-visible:after:outline-ring"
+        className="flex flex-1 cursor-pointer flex-col items-start rounded-lg text-left after:absolute after:inset-0 after:rounded-xl focus-visible:outline-hidden focus-visible:after:outline-2 focus-visible:after:outline-ring"
       >
-        <span className="inline-flex size-11 items-center justify-center rounded-xl bg-primary/15 text-primary">
-          <Icon className="size-5" aria-hidden />
-        </span>
-        <h3 className="mt-4 pr-8 text-base font-semibold tracking-tight">{tool.name}</h3>
-        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{tool.description}</p>
-        <span className="mt-5 flex w-full items-center justify-between gap-2 pt-1">
-          <span className="rounded-full border border-glass-border px-2.5 py-0.5 text-xs text-muted-foreground">
+        <div className="flex w-full items-center gap-3 pr-9">
+          <span
+            className={cn(
+              "inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-glass-border bg-background/70",
+              isLive ? "text-primary" : "text-muted-foreground",
+            )}
+          >
+            <Icon className="size-4" aria-hidden />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h3 className="truncate text-sm font-semibold tracking-tight text-foreground">
+              {tool.name}
+            </h3>
+            <span className="mt-0.5 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+              <span
+                aria-hidden
+                className={cn(
+                  "size-1.5 rounded-full",
+                  isLive ? "bg-primary" : "bg-muted-foreground/50",
+                )}
+              />
+              {isLive ? "Live API" : "Sandbox"}
+            </span>
+          </div>
+        </div>
+
+        <p className="mb-4 mt-3 text-sm leading-relaxed text-muted-foreground">{tool.description}</p>
+
+        <span className="mt-auto flex w-full items-center justify-between gap-2 border-t border-glass-border/70 pt-3">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
             {getCategoryLabel(tool.category)}
           </span>
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-primary">
-            Open tool
+          <span
+            className={cn(
+              "inline-flex items-center gap-1 text-xs font-medium transition-colors",
+              isLive ? "text-primary" : "text-muted-foreground group-hover:text-foreground",
+            )}
+          >
+            Open
             <ArrowUpRight
               className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               aria-hidden
@@ -50,11 +84,17 @@ export function ToolCard({ tool }: { tool: Tool }) {
 
 export function ToolCardSkeleton() {
   return (
-    <div className="glass flex h-full flex-col p-5" aria-hidden>
-      <div className="skeleton-shimmer size-11 rounded-xl" />
-      <div className="skeleton-shimmer mt-4 h-4 w-2/3 rounded" />
-      <div className="skeleton-shimmer mt-3 h-3 w-full rounded" />
+    <div className="flex h-full flex-col rounded-xl border border-glass-border bg-card p-4" aria-hidden>
+      <div className="flex items-center gap-3">
+        <div className="skeleton-shimmer size-9 rounded-lg" />
+        <div className="flex-1 space-y-1.5">
+          <div className="skeleton-shimmer h-3.5 w-2/3 rounded" />
+          <div className="skeleton-shimmer h-2.5 w-16 rounded" />
+        </div>
+      </div>
+      <div className="skeleton-shimmer mt-4 h-3 w-full rounded" />
       <div className="skeleton-shimmer mt-2 h-3 w-4/5 rounded" />
+      <div className="skeleton-shimmer mt-5 h-3 w-1/3 rounded" />
     </div>
   );
 }

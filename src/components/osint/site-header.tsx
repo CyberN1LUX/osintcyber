@@ -33,7 +33,7 @@ import { LogoMark } from "./brand";
 import { useOsint } from "./osint-provider";
 
 const iconButton =
-  "inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-glass-border bg-glass text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-glass-border bg-secondary text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 function NavMenu() {
   return (
@@ -93,14 +93,14 @@ function AccountControls() {
   const [claiming, setClaiming] = useState(false);
 
   if (loading) {
-    return <div className="skeleton-shimmer h-10 w-24 shrink-0 rounded-xl" aria-hidden />;
+    return <div className="skeleton-shimmer h-9 w-24 shrink-0 rounded-lg" aria-hidden />;
   }
 
   if (user === null) {
     return (
       <Link
         to="/login"
-        className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-gradient-brand px-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         <LogIn className="size-4" aria-hidden />
         <span>Sign in</span>
@@ -142,13 +142,13 @@ function AccountControls() {
       <Link
         to="/profile"
         aria-label={`${coins} coins${dailyBonusAvailable ? ", daily bonus available" : ""}`}
-        className="relative inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl border border-glass-border bg-glass px-3 text-sm font-semibold text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="relative inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-glass-border bg-secondary px-2.5 text-sm font-semibold tabular-nums text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
-        <CoinIcon className="w-5 text-[11px]" />
+        <CoinIcon className="w-5 text-[10px]" />
         <span>{coins}</span>
         {dailyBonusAvailable && (
           <span
-            className="size-2 rounded-full bg-success"
+            className="size-1.5 rounded-full bg-primary"
             title="Daily bonus available"
             aria-hidden
           />
@@ -157,7 +157,7 @@ function AccountControls() {
 
       <DropdownMenu>
         <DropdownMenuTrigger
-          className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-glass-border bg-glass px-2 pr-2.5 text-sm text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-glass-border bg-secondary px-2 pr-2.5 text-sm text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           aria-label={`Account menu for ${displayName}`}
         >
           <Avatar className="size-7 border border-glass-border">
@@ -215,7 +215,7 @@ export function SiteHeader() {
   const { setPaletteOpen } = useOsint();
 
   return (
-    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6 print-hide">
+    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6">
       <div className="glass mx-auto max-w-6xl px-3 py-2 sm:px-4">
         <div className="flex items-center gap-2 sm:gap-3">
           <Link
@@ -229,7 +229,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
-            className="ml-auto hidden h-10 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-xl border border-glass-border bg-glass px-3 text-sm text-muted-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring sm:flex sm:max-w-xs"
+            className="ml-auto hidden h-9 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-lg border border-glass-border bg-secondary px-3 text-sm text-muted-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring sm:flex sm:max-w-xs"
           >
             <Search className="size-4 shrink-0" aria-hidden />
             <span className="min-w-0 flex-1 truncate text-left">Search tools</span>

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Command, Database, ShieldCheck, Star } from "lucide-react";
+import { Command, Database, Radio, ShieldCheck, Star } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -8,12 +8,13 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "What N1LUX OSINT is: a design and interaction demo of a lookup tool directory, built on sample data.",
+          "How N1LUX OSINT works: live intelligence endpoints alongside sandboxed lookup previews with coin accounting.",
       },
       { property: "og:title", content: "About | N1LUX OSINT" },
       {
         property: "og:description",
-        content: "A design and interaction demo of a lookup tool directory, built on sample data.",
+        content:
+          "Live intelligence endpoints alongside sandboxed lookup previews in one structured directory.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -24,65 +25,78 @@ export const Route = createFileRoute("/about")({
 
 const POINTS = [
   {
-    icon: Database,
-    title: "Sample data only",
-    body: "Results come from a built-in set of made-up values. Nothing is sent anywhere and no real record is looked up.",
+    icon: Radio,
+    title: "Live & sandboxed endpoints",
+    body: "Phone, Aadhaar, PM-JAY, ration, and family lookups query connected backend APIs; network, domain, vehicle, and social tools run local sample previews.",
   },
   {
     icon: Command,
-    title: "Built for speed",
-    body: "Press Ctrl K to jump to any tool, re-run a recent search or open your profile without touching the mouse.",
+    title: "Keyboard-first navigation",
+    body: "Press Ctrl K anywhere to jump directly to a tool, re-run a recent lookup, or inspect your coin balance.",
   },
   {
-    icon: Star,
-    title: "Remembers your setup",
-    body: "Favorites and recent searches are saved in this browser, while your profile and coins stay synced to your account.",
+    icon: Database,
+    title: "Synced coins, local history",
+    body: "Your profile, avatar, and single coin balance sync via Supabase, while favorites and recent queries stay stored locally in your browser.",
   },
   {
     icon: ShieldCheck,
-    title: "Checks before it searches",
-    body: "Each tool checks the format of what you type, so you see how real validation would feel.",
+    title: "Format verification first",
+    body: "Every input is validated client-side before execution so malformed numbers or IDs never waste coins.",
+  },
+  {
+    icon: Star,
+    title: "Single-coin pricing",
+    body: "New accounts start with 25 free coins plus a +5 daily claim. Failed live requests never deduct a coin.",
   },
 ];
 
 function About() {
   return (
-    <div className="mx-auto max-w-4xl px-4 pb-8 pt-16 sm:px-6 sm:pt-24">
-      <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">About N1LUX OSINT</h1>
-      <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-        N1LUX OSINT is a demo directory of lookup tools. It shows how such a directory can look and
-        feel: fast search, clear categories and tidy result cards.
-      </p>
-
-      <div className="mt-12 grid gap-4 sm:grid-cols-2">
-        {POINTS.map((point) => (
-          <div key={point.title} className="glass p-6">
-            <span className="inline-flex size-11 items-center justify-center rounded-xl bg-primary/15 text-primary">
-              <point.icon className="size-5" aria-hidden />
-            </span>
-            <h2 className="mt-4 text-lg font-semibold">{point.title}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{point.body}</p>
-          </div>
-        ))}
+    <div className="mx-auto max-w-4xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
+      <div className="border-b border-glass-border pb-6">
+        <p className="font-mono text-xs uppercase tracking-wider text-primary">System brief</p>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">About N1LUX OSINT</h1>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+          A focused intelligence directory combining live Indian phone, Aadhaar, PM-JAY, and ration
+          lookups with sandboxed OSINT utilities under one account and coin ledger.
+        </p>
       </div>
 
-      <div className="glass mt-4 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+      <dl className="mt-8 divide-y divide-glass-border rounded-xl border border-glass-border bg-card">
+        {POINTS.map((point) => (
+          <div
+            key={point.title}
+            className="grid gap-3 px-5 py-5 sm:grid-cols-[220px_minmax(0,1fr)] sm:items-start"
+          >
+            <dt className="flex items-center gap-2.5 text-sm font-semibold text-foreground">
+              <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-glass-border bg-background/60 text-primary">
+                <point.icon className="size-4" aria-hidden />
+              </span>
+              {point.title}
+            </dt>
+            <dd className="text-sm leading-relaxed text-muted-foreground">{point.body}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="glass mt-6 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-muted-foreground">
-          Read how this demo may and may not be used.
+          Review usage rules and endpoint scope before running queries.
         </p>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-2.5">
           <Link
             to="/disclaimer"
-            className="rounded-xl border border-glass-border bg-glass px-4 py-2 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
+            className="rounded-lg border border-glass-border bg-secondary px-4 py-2 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
           >
             Disclaimer
           </Link>
           <Link
             to="/"
             hash="tools"
-            className="rounded-xl bg-gradient-brand px-4 py-2 text-sm font-medium text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
-            Browse tools
+            Open directory
           </Link>
         </div>
       </div>

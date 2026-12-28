@@ -24,6 +24,7 @@ import { Route as ApiAyushmanRationRouteImport } from './routes/api/ayushman/rat
 import { Route as ApiAyushmanStatesRouteImport } from './routes/api/ayushman/states'
 import { Route as ApiFamilyInfoLookupRouteImport } from './routes/api/family-info/lookup'
 import { Route as ApiFamilyInfoStatusRouteImport } from './routes/api/family-info/status'
+import { Route as ApiHitekSearchRouteImport } from './routes/api/hitek/search'
 import { Route as ApiMeraRationDetailsRouteImport } from './routes/api/mera-ration/details'
 import { Route as ApiMeraRationFinishRouteImport } from './routes/api/mera-ration/finish'
 import { Route as ApiMeraRationLookupRouteImport } from './routes/api/mera-ration/lookup'
@@ -109,6 +110,11 @@ const ApiFamilyInfoStatusRoute = ApiFamilyInfoStatusRouteImport.update({
   path: '/api/family-info/status',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiHitekSearchRoute = ApiHitekSearchRouteImport.update({
+  id: '/api/hitek/search',
+  path: '/api/hitek/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiMeraRationDetailsRoute = ApiMeraRationDetailsRouteImport.update({
   id: '/api/mera-ration/details',
   path: '/api/mera-ration/details',
@@ -171,6 +177,7 @@ export interface FileRoutesByFullPath {
   '/api/ayushman/states': typeof ApiAyushmanStatesRoute
   '/api/family-info/lookup': typeof ApiFamilyInfoLookupRoute
   '/api/family-info/status': typeof ApiFamilyInfoStatusRoute
+  '/api/hitek/search': typeof ApiHitekSearchRoute
   '/api/mera-ration/details': typeof ApiMeraRationDetailsRoute
   '/api/mera-ration/finish': typeof ApiMeraRationFinishRoute
   '/api/mera-ration/lookup': typeof ApiMeraRationLookupRoute
@@ -197,6 +204,7 @@ export interface FileRoutesByTo {
   '/api/ayushman/states': typeof ApiAyushmanStatesRoute
   '/api/family-info/lookup': typeof ApiFamilyInfoLookupRoute
   '/api/family-info/status': typeof ApiFamilyInfoStatusRoute
+  '/api/hitek/search': typeof ApiHitekSearchRoute
   '/api/mera-ration/details': typeof ApiMeraRationDetailsRoute
   '/api/mera-ration/finish': typeof ApiMeraRationFinishRoute
   '/api/mera-ration/lookup': typeof ApiMeraRationLookupRoute
@@ -224,6 +232,7 @@ export interface FileRoutesById {
   '/api/ayushman/states': typeof ApiAyushmanStatesRoute
   '/api/family-info/lookup': typeof ApiFamilyInfoLookupRoute
   '/api/family-info/status': typeof ApiFamilyInfoStatusRoute
+  '/api/hitek/search': typeof ApiHitekSearchRoute
   '/api/mera-ration/details': typeof ApiMeraRationDetailsRoute
   '/api/mera-ration/finish': typeof ApiMeraRationFinishRoute
   '/api/mera-ration/lookup': typeof ApiMeraRationLookupRoute
@@ -252,6 +261,7 @@ export interface FileRouteTypes {
     | '/api/ayushman/states'
     | '/api/family-info/lookup'
     | '/api/family-info/status'
+    | '/api/hitek/search'
     | '/api/mera-ration/details'
     | '/api/mera-ration/finish'
     | '/api/mera-ration/lookup'
@@ -278,6 +288,7 @@ export interface FileRouteTypes {
     | '/api/ayushman/states'
     | '/api/family-info/lookup'
     | '/api/family-info/status'
+    | '/api/hitek/search'
     | '/api/mera-ration/details'
     | '/api/mera-ration/finish'
     | '/api/mera-ration/lookup'
@@ -304,6 +315,7 @@ export interface FileRouteTypes {
     | '/api/ayushman/states'
     | '/api/family-info/lookup'
     | '/api/family-info/status'
+    | '/api/hitek/search'
     | '/api/mera-ration/details'
     | '/api/mera-ration/finish'
     | '/api/mera-ration/lookup'
@@ -331,6 +343,7 @@ export interface RootRouteChildren {
   ApiAyushmanStatesRoute: typeof ApiAyushmanStatesRoute
   ApiFamilyInfoLookupRoute: typeof ApiFamilyInfoLookupRoute
   ApiFamilyInfoStatusRoute: typeof ApiFamilyInfoStatusRoute
+  ApiHitekSearchRoute: typeof ApiHitekSearchRoute
   ApiMeraRationDetailsRoute: typeof ApiMeraRationDetailsRoute
   ApiMeraRationFinishRoute: typeof ApiMeraRationFinishRoute
   ApiMeraRationLookupRoute: typeof ApiMeraRationLookupRoute
@@ -449,6 +462,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiFamilyInfoStatusRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/hitek/search': {
+      id: '/api/hitek/search'
+      path: '/api/hitek/search'
+      fullPath: '/api/hitek/search'
+      preLoaderRoute: typeof ApiHitekSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/mera-ration/details': {
       id: '/api/mera-ration/details'
       path: '/api/mera-ration/details'
@@ -531,6 +551,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAyushmanStatesRoute: ApiAyushmanStatesRoute,
   ApiFamilyInfoLookupRoute: ApiFamilyInfoLookupRoute,
   ApiFamilyInfoStatusRoute: ApiFamilyInfoStatusRoute,
+  ApiHitekSearchRoute: ApiHitekSearchRoute,
   ApiMeraRationDetailsRoute: ApiMeraRationDetailsRoute,
   ApiMeraRationFinishRoute: ApiMeraRationFinishRoute,
   ApiMeraRationLookupRoute: ApiMeraRationLookupRoute,

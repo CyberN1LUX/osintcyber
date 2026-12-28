@@ -89,9 +89,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "N1LUX OSINT" },
       {
         name: "description",
-        content: "A demo directory of lookup tools that runs entirely on sample data.",
+        content:
+          "N1LUX OSINT intelligence directory: live phone, Aadhaar, PM-JAY, ration and family APIs plus sandboxed lookup previews.",
       },
-      { name: "theme-color", content: "#0b1020" },
+      { name: "theme-color", content: "#05080f" },
       { name: "apple-mobile-web-app-title", content: "N1LUX OSINT" },
       { property: "og:site_name", content: "N1LUX OSINT" },
       { property: "og:type", content: "website" },
@@ -103,7 +104,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap",
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
@@ -142,11 +143,9 @@ function RootComponent() {
             <img
               src="/auth-bg.jpg"
               alt=""
-              className="h-full w-full scale-[1.03] object-cover object-top opacity-60 blur-[3px]"
+              className="h-full w-full scale-[1.03] object-cover object-top opacity-50 blur-[3px]"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/35 to-background/80" />
-            <div className="app-blob -left-24 top-10 size-[26rem] bg-primary" />
-            <div className="app-blob right-[-8rem] top-1/3 size-[30rem] bg-brand-cyan [animation-delay:-7s]" />
+            <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/45 to-background/85" />
           </div>
           <div className="flex min-h-screen flex-col">
             <SiteHeader />

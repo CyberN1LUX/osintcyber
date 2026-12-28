@@ -71,6 +71,15 @@ const BUILDERS: Record<ToolId, Builder> = {
     { label: "Ported", value: seed % 2 === 0 ? "No" : "Yes" },
     { label: "Spam score", value: `${seed % 40}/100 (low)` },
   ],
+  numberIndia: (query, seed) => [
+    { label: "Mobile Number", value: query },
+    { label: "Name", value: pick(NAMES, seed) },
+    { label: "Father's Name", value: pick(NAMES, seed, 1) },
+    { label: "Address", value: `${pick(CITIES, seed, 2)}, ${pick(STATES, seed, 3)}` },
+    { label: "Aadhaar", value: `XXXX XXXX ${String(1000 + (seed % 9000))}` },
+    { label: "Other Number", value: `+91 ${String(7000000000 + (seed % 2000000000)).slice(0, 10)}` },
+    { label: "Source", value: "Sample record" },
+  ],
   aadhaar: (query, seed) => [
     { label: "Aadhaar", value: `XXXX XXXX ${query.slice(-4)}` },
     { label: "Beneficiary", value: pick(NAMES, seed) },

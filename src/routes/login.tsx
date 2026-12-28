@@ -1,4 +1,4 @@
-﻿import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
@@ -204,22 +204,22 @@ function LoginPage() {
             </div>
           </div>
 
-          <div className="mt-5 flex items-center justify-between rounded-xl border border-glass-border bg-glass px-4 py-3">
+          <div className="mt-5 flex items-center justify-between rounded-lg border border-glass-border bg-secondary px-4 py-3">
             <span className="text-sm text-muted-foreground">Coin balance</span>
-            <span className="inline-flex items-center gap-2 font-semibold text-foreground">
-              <CoinIcon className="w-5 text-[11px]" />
+            <span className="inline-flex items-center gap-2 font-semibold tabular-nums text-foreground">
+              <CoinIcon className="w-5 text-[10px]" />
               {coins} Coins
             </span>
           </div>
 
           <div className="mt-6 grid gap-2 sm:grid-cols-2">
-            <Button asChild className="rounded-xl bg-gradient-brand">
+            <Button asChild className="rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
               <Link to={targetRedirect}>
                 Continue
                 <ArrowRight aria-hidden />
               </Link>
             </Button>
-            <Button asChild variant="outline" className="rounded-xl border-glass-border bg-glass">
+            <Button asChild variant="outline" className="rounded-lg border-glass-border bg-secondary">
               <Link to="/profile">Profile & Coins</Link>
             </Button>
           </div>

@@ -19,9 +19,9 @@ const timeFormat = new Intl.DateTimeFormat("en", {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="glass p-4">
-      <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="mt-1 truncate text-xl font-semibold tracking-tight">{value}</p>
+    <div className="rounded-xl border border-glass-border bg-card p-4">
+      <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">{label}</p>
+      <p className="mt-1.5 truncate text-xl font-semibold tracking-tight tabular-nums">{value}</p>
     </div>
   );
 }
@@ -46,46 +46,44 @@ export function Dashboard() {
 
   if (!hydrated) {
     return (
-      <div className="grid gap-4 lg:grid-cols-2" aria-hidden>
-        <div className="skeleton-shimmer h-72 rounded-[18px]" />
-        <div className="skeleton-shimmer h-72 rounded-[18px]" />
+      <div className="grid gap-3.5 lg:grid-cols-2" aria-hidden>
+        <div className="skeleton-shimmer h-72 rounded-xl" />
+        <div className="skeleton-shimmer h-72 rounded-xl" />
       </div>
     );
   }
 
   return (
     <div className="grid gap-4">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
         <Link
           to={user !== null ? "/profile" : "/login"}
-          className="glass card-lift flex items-center justify-between gap-3 p-4 focus-visible:outline-2 focus-visible:outline-ring"
+          className="flex items-center justify-between gap-3 rounded-xl border border-glass-border bg-card p-4 transition-colors hover:border-primary/45 focus-visible:outline-2 focus-visible:outline-ring"
         >
           <div className="min-w-0">
-            <p className="text-xs text-muted-foreground">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
               {user !== null ? "Coin balance" : "Get started"}
             </p>
-            <p className="mt-1 truncate text-xl font-semibold tracking-tight">
+            <p className="mt-1.5 truncate text-xl font-semibold tracking-tight tabular-nums">
               {user !== null ? `${coins} Coins` : `${SIGNUP_BONUS_COINS} free coins`}
             </p>
             <p className="mt-0.5 truncate text-xs text-primary">
               {user !== null
                 ? dailyBonusAvailable
                   ? "Daily +5 bonus ready"
-                  : "View profile & packs"
+                  : "Manage profile & wallet"
                 : "Sign in to claim"}
             </p>
           </div>
-          <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-warning/10">
-            <CoinIcon className="w-8" />
-          </span>
+          <CoinIcon className="w-8" />
         </Link>
         <Stat label="Lookups run" value={String(total)} />
         <Stat label="Favorite tools" value={String(prefs.favorites.length)} />
         <Stat label="Most used tool" value={top?.name ?? "None yet"} />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <section className="glass p-5" aria-labelledby="recent-heading">
+      <div className="grid gap-3.5 lg:grid-cols-2">
+        <section className="rounded-xl border border-glass-border bg-card p-5" aria-labelledby="recent-heading">
           <div className="flex items-center justify-between gap-3">
             <h3 id="recent-heading" className="text-base font-semibold">
               Recent searches
@@ -118,7 +116,10 @@ export function Dashboard() {
                         <span className="block truncate font-medium">{entry.query}</span>
                         <span className="block truncate text-xs text-muted-foreground">{tool.name}</span>
                       </span>
-                      <time className="text-xs text-muted-foreground" dateTime={new Date(entry.at).toISOString()}>
+                      <time
+                        className="font-mono text-xs tabular-nums text-muted-foreground"
+                        dateTime={new Date(entry.at).toISOString()}
+                      >
                         {timeFormat.format(entry.at)}
                       </time>
                     </button>
@@ -129,7 +130,7 @@ export function Dashboard() {
           )}
         </section>
 
-        <section className="glass p-5" aria-labelledby="usage-heading">
+        <section className="rounded-xl border border-glass-border bg-card p-5" aria-labelledby="usage-heading">
           <h3 id="usage-heading" className="text-base font-semibold">
             Tool usage
           </h3>

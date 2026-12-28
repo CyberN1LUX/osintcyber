@@ -10,13 +10,13 @@ type CoinIconProps = {
   animate?: boolean;
 };
 
-/** Gold `$` coin badge adapted from Uiverse.io. */
+/** Restrained cyan/obsidian `$` coin token adapted from Uiverse.io. */
 export function CoinIcon({ className, animate = false }: CoinIconProps) {
   return (
     <span
       aria-hidden
       className={cn(
-        "loader inline-flex aspect-square w-8 shrink-0 items-center justify-center rounded-full border-r-2 border-yellow-500 bg-yellow-300 text-sm font-bold leading-none text-yellow-700 select-none",
+        "loader inline-flex aspect-square w-7 shrink-0 items-center justify-center rounded-full border border-primary/35 border-r-2 border-r-primary bg-primary/12 font-mono text-xs font-bold leading-none text-primary select-none",
         animate && "animate-bounce motion-reduce:animate-none",
         className,
       )}

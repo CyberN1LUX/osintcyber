@@ -1,6 +1,7 @@
-﻿import {
+import {
   AtSign,
   Car,
+  FileText,
   Fingerprint,
   Globe,
   HeartPulse,
@@ -9,6 +10,7 @@
   Network,
   Phone,
   ShieldCheck,
+  Smartphone,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -23,6 +25,7 @@ export type CategoryId = "phone" | "identity" | "network" | "domain" | "social" 
 
 export type ToolId =
   | "number"
+  | "numberIndia"
   | "ration"
   | "aadhaar"
   | "familyId"
@@ -53,7 +56,6 @@ export type Tool = {
   live?: boolean;
   /** PM-JAY tools need a state before they can query NHA. */
   needsState?: boolean;
-
 };
 
 export const CATEGORIES: readonly Category[] = [
@@ -68,7 +70,7 @@ export const CATEGORIES: readonly Category[] = [
 export const TOOLS: readonly Tool[] = [
   {
     id: "number",
-    name: "Number to Info",
+    name: "Truecaller to Info",
     category: "phone",
     description: "Live Truecaller caller ID: name, carrier and spam details.",
     icon: Phone,
@@ -77,6 +79,19 @@ export const TOOLS: readonly Tool[] = [
     example: "9876543210",
     inputMode: "tel",
     keywords: ["mobile", "phone", "sim", "carrier", "truecaller"],
+    live: true,
+  },
+  {
+    id: "numberIndia",
+    name: "Indian Number to Info",
+    category: "phone",
+    description: "Live Indian number lookup: name, address and linked ID details.",
+    icon: Smartphone,
+    inputLabel: "Mobile number",
+    placeholder: "e.g. 9732226783",
+    example: "9732226783",
+    inputMode: "tel",
+    keywords: ["mobile", "phone", "india", "hitek", "icmr", "number"],
     live: true,
   },
   {
@@ -153,7 +168,7 @@ export const TOOLS: readonly Tool[] = [
     name: "Aadhaar to Ration Info",
     category: "identity",
     description: "Fetch ration details from Aadhaar number.",
-    icon: ShieldCheck,
+    icon: FileText,
     inputLabel: "12-digit Aadhaar",
     placeholder: "e.g. 847249580454",
     example: "847249580454",
@@ -231,7 +246,7 @@ export function getCategoryLabel(id: CategoryId): string {
   return CATEGORIES.find((category) => category.id === id)?.label ?? id;
 }
 
-/** Live filter used by the hero search box and the category tabs. */
+/** Live filter used by the category tabs and directory views. */
 export function filterTools(query: string, category: string, favorites: readonly string[]): Tool[] {
   const needle = query.trim().toLowerCase();
   return TOOLS.filter((tool) => {
@@ -244,4 +259,3 @@ export function filterTools(query: string, category: string, favorites: readonly
     return haystack.includes(needle);
   });
 }
-

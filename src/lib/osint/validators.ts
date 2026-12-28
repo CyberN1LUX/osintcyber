@@ -32,6 +32,13 @@ const VALIDATORS: Record<ToolId, Validator> = {
     if (!/^[6-9]/.test(digits)) return fail("Indian mobile numbers start with 6, 7, 8 or 9.");
     return pass(digits);
   },
+  numberIndia: (raw) => {
+    const digits = raw.replace(/[\s-]/g, "").replace(/^(\+91|0)/, "");
+    if (!/^\d+$/.test(digits)) return fail("Use digits only, for example 9732226783.");
+    if (digits.length !== 10) return fail("A mobile number has 10 digits.");
+    if (!/^[6-9]/.test(digits)) return fail("Indian mobile numbers start with 6, 7, 8 or 9.");
+    return pass(digits);
+  },
   aadhaar: (raw) => {
     const digits = raw.replace(/[\s-]/g, "");
     if (!/^\d+$/.test(digits)) return fail("Use digits only.");

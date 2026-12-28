@@ -4,6 +4,8 @@ import { z } from "zod";
 
 export const HISTORY_LIMIT = 20;
 const STORAGE_KEY = "osint-hub:v1";
+const ACCESS_KEY_STORAGE = "n1lux-access-key";
+export const UNLIMITED_ACCESS_KEY = "N1LUX";
 
 const historyEntrySchema = z.object({
   id: z.string(),
@@ -46,6 +48,28 @@ export function savePrefs(prefs: Prefs): void {
   } catch {
     // Nothing to do: preferences simply last for this visit only.
   }
+}
+
+/** Browser only: the owner's unlimited access key, saved on this device. */
+export function loadAccessKey(): string {
+  try {
+    return window.localStorage.getItem(ACCESS_KEY_STORAGE) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+export function saveAccessKey(key: string): void {
+  try {
+    if (key === "") window.localStorage.removeItem(ACCESS_KEY_STORAGE);
+    else window.localStorage.setItem(ACCESS_KEY_STORAGE, key);
+  } catch {
+    // Storage can be blocked; the key still works for this visit.
+  }
+}
+
+export function isValidAccessKey(raw: string): boolean {
+  return raw.trim().toUpperCase() === UNLIMITED_ACCESS_KEY;
 }
 
 export function toggleFavorite(prefs: Prefs, toolId: string): Prefs {

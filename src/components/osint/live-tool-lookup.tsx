@@ -1,4 +1,4 @@
-﻿import { useNavigate } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
@@ -30,7 +30,7 @@ function errorMessage(error: unknown, fallback: string): string {
 }
 
 function useLookupGate() {
-  const { consumeRate, recordSearch } = useOsint();
+  const { consumeRate, recordSearch, unlimited } = useOsint();
   const { user, coins, dailyBonusAvailable, spendCoin, claimDailyBonus } = useAuth();
   const [claiming, setClaiming] = useState(false);
 
@@ -55,8 +55,9 @@ function useLookupGate() {
 
   /** Called only after the API returned data, so failed lookups do not cost a coin. */
   const charge = async (): Promise<string | null> => {
+    if (unlimited) return null;
     const rate = consumeRate();
-    if (!rate.allowed) return `Demo rate limit reached. Try again in ${rate.retryInSec}s.`;
+    if (!rate.allowed) return `Rate limit reached. Try again in ${rate.retryInSec}s.`;
     const spent = await spendCoin();
     return spent.ok ? null : spent.error;
   };
@@ -69,6 +70,7 @@ function useLookupGate() {
     claim,
     charge,
     recordSearch,
+    unlimited,
   };
 }
 
@@ -83,6 +85,7 @@ function GateNotice({
   coins,
   dailyBonusAvailable,
   claiming,
+  unlimited,
   onClaim,
   onLogin,
 }: {
@@ -90,16 +93,26 @@ function GateNotice({
   coins: number;
   dailyBonusAvailable: boolean;
   claiming: boolean;
+  unlimited: boolean;
   onClaim: () => void;
   onLogin: () => void;
 }) {
-  if (user === null) {
+  if (unlimited) {
     return (
       <div className="flex justify-center">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+          N1LUX Unlimited Access
+        </span>
+      </div>
+    );
+  }
+  if (user === null) {
+    return (
+      <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={onLogin}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-medium text-primary transition-colors hover:bg-primary/20"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-primary/35 bg-primary/10 px-2.5 py-1 text-xs font-medium tabular-nums text-primary transition-colors hover:bg-primary/20"
         >
           <CoinIcon className="w-4 text-[10px]" />
           Sign in · {SIGNUP_BONUS_COINS} free coins
@@ -108,13 +121,13 @@ function GateNotice({
     );
   }
   return (
-    <div className="flex flex-wrap items-center justify-center gap-2">
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-glass-border bg-glass px-3 py-1 text-xs font-medium text-foreground">
+    <div className="flex flex-wrap items-center gap-2">
+      <span className="inline-flex items-center gap-1.5 rounded-lg border border-glass-border bg-secondary px-2.5 py-1 font-mono text-xs font-medium tabular-nums text-foreground">
         <CoinIcon className="w-4 text-[10px]" />
-        {coins} coins · {LOOKUP_COIN_COST} coin/lookup
+        {coins} coins · {LOOKUP_COIN_COST}/lookup
       </span>
       {coins < LOOKUP_COIN_COST && dailyBonusAvailable && (
-        <Button type="button" size="sm" disabled={claiming} onClick={onClaim} className="h-8">
+        <Button type="button" size="sm" disabled={claiming} onClick={onClaim} className="h-7 rounded-md bg-primary text-primary-foreground hover:bg-primary/90">
           Claim +{DAILY_BONUS_COINS}
         </Button>
       )}
@@ -152,7 +165,7 @@ export function LiveToolLookup({ tool, initialQuery, onClose }: LookupProps) {
     event.preventDefault();
     if (loading) return;
 
-    if (gate.user === null) {
+    if (gate.user === null && !gate.unlimited) {
       setError(`Sign in to run a lookup (${SIGNUP_BONUS_COINS} free coins on sign up).`);
       return;
     }
@@ -185,25 +198,40 @@ export function LiveToolLookup({ tool, initialQuery, onClose }: LookupProps) {
   };
 
   const inputId = `live-${tool.id}`;
+  const Icon = tool.icon;
 
   return (
     <>
-      <DialogHeader className="text-center sm:text-center">
-        <DialogTitle>{tool.name}</DialogTitle>
-        <DialogDescription className="mt-1">{tool.description}</DialogDescription>
+      <DialogHeader className="text-left">
+        <div className="flex items-center gap-3 pr-8">
+          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-glass-border bg-secondary text-primary">
+            <Icon className="size-4" aria-hidden />
+          </span>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <DialogTitle className="truncate">{tool.name}</DialogTitle>
+              <span className="inline-flex items-center gap-1.5 rounded border border-primary/35 bg-primary/10 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-primary">
+                <span className="size-1.5 rounded-full bg-primary" aria-hidden />
+                Live API
+              </span>
+            </div>
+            <DialogDescription className="mt-1">{tool.description}</DialogDescription>
+          </div>
+        </div>
       </DialogHeader>
       <GateNotice
         user={gate.user}
         coins={gate.coins}
         dailyBonusAvailable={gate.dailyBonusAvailable}
         claiming={gate.claiming}
+        unlimited={gate.unlimited}
         onClaim={() => void gate.claim()}
         onLogin={() => {
           onClose();
           void navigate({ to: "/login" });
         }}
       />
-      <form onSubmit={submit} noValidate className="grid gap-2 print-hide">
+      <form onSubmit={submit} noValidate className="grid gap-2">
         <label htmlFor={inputId} className="text-sm font-medium">
           {tool.inputLabel}
         </label>
@@ -220,9 +248,13 @@ export function LiveToolLookup({ tool, initialQuery, onClose }: LookupProps) {
             autoComplete="off"
             autoFocus
             aria-invalid={error !== null}
-            className="h-11 rounded-xl bg-glass aria-invalid:border-destructive"
+            className="h-10 rounded-lg bg-secondary font-mono text-sm aria-invalid:border-destructive"
           />
-          <Button type="submit" disabled={loading} className="h-11 rounded-xl bg-gradient-brand px-5">
+          <Button
+            type="submit"
+            disabled={loading}
+            className="h-10 rounded-lg bg-primary px-4 text-primary-foreground hover:bg-primary/90"
+          >
             <Search aria-hidden />
             {loading ? "Searching" : "Search"}
           </Button>
@@ -237,7 +269,7 @@ export function LiveToolLookup({ tool, initialQuery, onClose }: LookupProps) {
               id={`${inputId}-state`}
               value={state}
               onChange={(event) => setState(event.target.value)}
-              className="h-10 rounded-xl border border-glass-border bg-glass px-3 text-sm"
+              className="h-9 rounded-lg border border-glass-border bg-secondary px-3 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-ring"
             >
               {states.length === 0 && <option value={state}>{state}</option>}
               {states.map((option) => (
