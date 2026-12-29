@@ -8,7 +8,6 @@
 
 import type { LookupResult } from "@/lib/osint/mock-data";
 
-const encoder = new TextEncoder();
 const store = new Map<string, { result: LookupResult; expiresAt: number }>();
 
 // Sweep expired entries every minute so memory does not grow forever.

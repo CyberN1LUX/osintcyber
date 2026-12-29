@@ -13,8 +13,9 @@ export function ToolCard({ tool }: { tool: Tool }) {
   return (
     <article
       className={cn(
-        "group relative flex h-full flex-col rounded-xl border border-glass-border bg-card p-4 transition-colors",
-        isLive ? "hover:border-primary/50" : "hover:border-foreground/20",
+        "group relative flex h-full flex-col rounded-2xl border border-glass-border bg-card p-5 transition-all",
+        "hover:border-primary/40 hover:bg-card/90 hover:-translate-y-1",
+        isLive ? "border-primary/20" : "border-transparent",
       )}
     >
       <button
@@ -22,24 +23,24 @@ export function ToolCard({ tool }: { tool: Tool }) {
         onClick={() => toggleFavorite(tool.id)}
         aria-pressed={favorite}
         aria-label={favorite ? `Remove ${tool.name} from favorites` : `Add ${tool.name} to favorites`}
-        className="absolute right-3 top-3 z-10 inline-flex size-8 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+        className="absolute right-4 top-4 z-10 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
       >
-        <Star className={cn("size-3.5", favorite && "fill-warning text-warning")} />
+        <Star className={cn("size-4", favorite && "fill-warning text-warning")} />
       </button>
 
       <button
         type="button"
         onClick={() => openTool(tool.id)}
-        className="flex flex-1 cursor-pointer flex-col items-start rounded-lg text-left after:absolute after:inset-0 after:rounded-xl focus-visible:outline-hidden focus-visible:after:outline-2 focus-visible:after:outline-ring"
+        className="flex flex-1 cursor-pointer flex-col items-start rounded-xl text-left after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-hidden focus-visible:after:outline-2 focus-visible:after:outline-ring"
       >
-        <div className="flex w-full items-center gap-3 pr-9">
+        <div className="flex w-full items-center gap-3 pr-10">
           <span
             className={cn(
-              "inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-glass-border bg-background/70",
-              isLive ? "text-primary" : "text-muted-foreground",
+              "inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-glass-border bg-background/60",
+              isLive ? "text-primary border-primary/30 bg-primary/5" : "text-muted-foreground",
             )}
           >
-            <Icon className="size-4" aria-hidden />
+            <Icon className="size-4.5" aria-hidden />
           </span>
           <div className="min-w-0 flex-1">
             <h3 className="truncate text-sm font-semibold tracking-tight text-foreground">
@@ -81,12 +82,12 @@ export function ToolCard({ tool }: { tool: Tool }) {
 
 export function ToolCardSkeleton() {
   return (
-    <div className="flex h-full flex-col rounded-xl border border-glass-border bg-card p-4" aria-hidden>
+    <div className="flex h-full flex-col rounded-2xl border border-glass-border bg-card p-5" aria-hidden>
       <div className="flex items-center gap-3">
-        <div className="skeleton size-9 rounded-lg" />
+        <div className="skeleton size-10 rounded-xl" />
         <div className="flex-1 space-y-1.5">
-          <div className="skeleton h-3.5 w-2/3 rounded" />
-          <div className="skeleton h-2.5 w-16 rounded" />
+          <div className="skeleton h-4 w-2/3 rounded" />
+          <div className="skeleton h-2.5 w-20 rounded" />
         </div>
       </div>
       <div className="skeleton mt-4 h-3 w-full rounded" />

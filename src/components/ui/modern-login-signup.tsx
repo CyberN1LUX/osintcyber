@@ -124,7 +124,7 @@ export function ModernLoginSignup({
   };
 
   return (
-    <div className="relative flex min-h-[calc(100vh-8rem)] items-center justify-center px-4 py-10 sm:px-6">
+    <div className="relative flex min-h-[calc(100vh-8rem)] items-center justify-center px-4 py-12 sm:px-6 lg:py-0">
       <AuthDotBackdrop />
 
       <div className="glass-strong relative z-10 w-full max-w-md p-6 sm:p-8">
@@ -152,7 +152,7 @@ export function ModernLoginSignup({
 
         {mode !== "forgot" && (
           <div
-            className="mt-6 grid grid-cols-2 gap-1 rounded-lg border border-glass-border bg-secondary p-1"
+            className="mt-6 grid grid-cols-2 gap-1 rounded-xl border border-glass-border bg-secondary p-1"
             role="tablist"
             aria-label="Authentication mode"
           >
@@ -162,7 +162,7 @@ export function ModernLoginSignup({
               aria-selected={mode === "signin"}
               onClick={() => setMode("signin")}
               className={cn(
-                "cursor-pointer rounded-md py-1.5 text-sm font-medium transition-colors",
+                "cursor-pointer rounded-lg py-1.5 text-sm font-medium transition-colors",
                 mode === "signin"
                   ? "bg-primary text-primary-foreground"
                   : "text-muted-foreground hover:text-foreground",
@@ -176,7 +176,7 @@ export function ModernLoginSignup({
               aria-selected={mode === "signup"}
               onClick={() => setMode("signup")}
               className={cn(
-                "cursor-pointer rounded-md py-1.5 text-sm font-medium transition-colors",
+                "cursor-pointer rounded-lg py-1.5 text-sm font-medium transition-colors",
                 mode === "signup"
                   ? "bg-primary text-primary-foreground"
                   : "text-muted-foreground hover:text-foreground",
@@ -190,7 +190,7 @@ export function ModernLoginSignup({
         <form
           onSubmit={handleFormSubmit}
           noValidate
-          className={cn("grid gap-3.5", mode === "forgot" ? "mt-6" : "mt-5")}
+          className={cn("grid gap-4", mode === "forgot" ? "mt-6" : "mt-5")}
         >
           {mode === "signup" && (
             <div className="grid gap-1.5">
@@ -326,7 +326,7 @@ export function ModernLoginSignup({
 
         {mode !== "forgot" && (
           <>
-            <div className="my-5 flex items-center gap-3 text-xs text-muted-foreground">
+            <div className="my-6 flex items-center gap-3 text-xs text-muted-foreground">
               <span className="h-px flex-1 bg-glass-border" />
               <span>or</span>
               <span className="h-px flex-1 bg-glass-border" />

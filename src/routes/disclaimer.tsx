@@ -42,18 +42,18 @@ const SECTIONS = [
 
 function Disclaimer() {
   return (
-    <div className="mx-auto max-w-3xl px-4 pt-12 pb-20 sm:px-6 sm:pt-16 sm:pb-24">
-      <div className="border-b border-glass-border pb-6">
+    <div className="mx-auto max-w-3xl px-4 pt-12 pb-24 sm:px-6 sm:pt-16 sm:pb-28">
+      <div className="border-b border-glass-border pb-8">
         <p className="font-mono text-xs uppercase tracking-wider text-primary">Usage policy</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Disclaimer</h1>
-        <p className="mt-3 text-sm text-muted-foreground sm:text-base">
+        <p className="mt-4 text-sm text-muted-foreground sm:text-base">
           Operational scope and acceptable-use boundaries for N1LUX OSINT.
         </p>
       </div>
 
-      <div className="mt-8 divide-y divide-glass-border rounded-xl border border-glass-border bg-card">
+      <div className="mt-8 divide-y divide-glass-border rounded-2xl border border-glass-border bg-card">
         {SECTIONS.map((section, index) => (
-          <section key={section.title} className="px-5 py-5">
+          <section key={section.title} className="px-5 py-5 last:pb-0">
             <h2 className="flex items-center gap-2.5 text-base font-semibold">
               <span className="font-mono text-xs text-primary">0{index + 1}</span>
               {section.title}
@@ -65,7 +65,7 @@ function Disclaimer() {
 
       <Link
         to="/"
-        className="mt-6 inline-flex rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="mt-8 inline-flex rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         Back to directory
       </Link>

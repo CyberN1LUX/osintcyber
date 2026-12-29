@@ -191,9 +191,9 @@ function ProfilePage() {
   if (loading) {
     return (
       <div className="mx-auto max-w-4xl px-4 pb-16 pt-12 sm:px-6">
-        <div className="grid gap-5 lg:grid-cols-2" aria-hidden>
-          <div className="skeleton h-72 rounded-xl" />
-          <div className="skeleton h-72 rounded-xl" />
+        <div className="grid gap-4 lg:grid-cols-2" aria-hidden>
+          <div className="skeleton h-80 rounded-2xl" />
+          <div className="skeleton h-80 rounded-2xl" />
         </div>
       </div>
     );
@@ -202,7 +202,7 @@ function ProfilePage() {
   if (user === null) {
     return (
       <div className="mx-auto max-w-md px-4 pb-16 pt-16 sm:px-6 sm:pt-24">
-        <div className="glass-strong p-6 text-center sm:p-8">
+        <div className="glass-strong rounded-2xl p-6 text-center sm:p-8">
           <span className="mx-auto inline-flex size-11 items-center justify-center rounded-lg border border-glass-border bg-secondary text-primary">
             <UserIcon className="size-5" aria-hidden />
           </span>
@@ -233,7 +233,7 @@ function ProfilePage() {
   const hasCustomAvatar = typeof profile?.avatar_path === "string" && profile.avatar_path !== "";
 
   return (
-    <div className="mx-auto max-w-4xl px-4 pt-12 pb-20 sm:px-6 sm:pt-16 sm:pb-24">
+    <div className="mx-auto max-w-4xl px-4 pt-12 pb-24 sm:px-6 sm:pt-16 sm:pb-28">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-glass-border pb-6">
         <div>
           <p className="font-mono text-xs uppercase tracking-wider text-primary">Account ledger</p>
@@ -253,8 +253,8 @@ function ProfilePage() {
         </Button>
       </div>
 
-      <div className="mt-6 grid gap-5 lg:grid-cols-2">
-        <section className="rounded-xl border border-glass-border bg-card p-6" aria-labelledby="profile-card-heading">
+      <div className="mt-6 grid gap-4 lg:grid-cols-2">
+        <section className="rounded-2xl border border-glass-border bg-card p-5" aria-labelledby="profile-card-heading">
           <h2 id="profile-card-heading" className="text-base font-semibold">
             Profile
           </h2>
@@ -331,7 +331,7 @@ function ProfilePage() {
           </form>
         </section>
 
-        <section className="flex flex-col justify-between rounded-xl border border-glass-border bg-card p-6" aria-labelledby="coins-card-heading">
+        <section className="flex flex-col justify-between rounded-2xl border border-glass-border bg-card p-5" aria-labelledby="coins-card-heading">
           <div>
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -345,7 +345,7 @@ function ProfilePage() {
               <CoinIcon className="w-8" />
             </div>
 
-            <div className="mt-5 rounded-lg border border-glass-border bg-background/50 p-4">
+            <div className="mt-5 rounded-xl border border-glass-border bg-background/50 p-4">
               <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
                 Available balance
               </p>
@@ -355,7 +355,7 @@ function ProfilePage() {
             </div>
           </div>
 
-          <div className="mt-5 rounded-lg border border-glass-border bg-background/50 p-4">
+          <div className="mt-5 rounded-xl border border-glass-border bg-background/50 p-4">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-sm font-medium">Daily bonus (+{DAILY_BONUS_COINS} coins)</p>
@@ -387,7 +387,7 @@ function ProfilePage() {
           </div>
         </section>
 
-        <section className="rounded-xl border border-glass-border bg-card p-6" aria-labelledby="security-card-heading">
+        <section className="rounded-2xl border border-glass-border bg-card p-5" aria-labelledby="security-card-heading">
           <div className="flex items-center gap-2.5">
             <KeyRound className="size-4 text-primary" aria-hidden />
             <h2 id="security-card-heading" className="text-base font-semibold">
@@ -448,7 +448,6 @@ function ProfilePage() {
             </Button>
           </form>
         </section>
-
       </div>
     </div>
   );

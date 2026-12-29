@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SearchX, Star } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { SearchX, Star, Zap } from "lucide-react";
 import { z } from "zod";
 
 import { useOsint } from "@/components/osint/osint-provider";
@@ -67,8 +68,55 @@ function Index() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-12 pb-20 sm:px-6 sm:pt-16 sm:pb-24">
-      <section id="categories" className="scroll-mt-24 pt-6" aria-labelledby="categories-heading">
+    <div className="mx-auto max-w-6xl px-4 pt-12 pb-24 sm:px-6 sm:pt-20 sm:pb-32">
+      {/* Hero */}
+      <section className="reveal mt-4 mb-16 px-4 sm:px-0 lg:mb-24">
+        <div className="grid gap-4 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-lg border border-glass-border bg-secondary px-3 py-1 text-xs font-medium tabular-nums text-primary">
+              <Zap className="size-3.5" aria-hidden />
+              {TOOLS.length} tools · {liveTools.length} live
+            </div>
+            <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
+              Intelligence lookups,<br />
+              one directory.
+            </h1>
+            <p className="mt-4 max-w-xl text-sm text-muted-foreground sm:text-base lg:mt-5">
+              Phone, Aadhaar, PM-JAY, ration, family, IP, domain, vehicle and social lookups — live
+              endpoints and sandboxed previews under one coin ledger.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                to="/login"
+                search={{ mode: "signin", redirect: "/" }}
+                className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+              >
+                Sign in — 25 free coins
+              </Link>
+              <Link
+                to="/"
+                hash="tools"
+                className="inline-flex items-center justify-center rounded-lg border border-glass-border bg-secondary px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+              >
+                Browse directory
+              </Link>
+            </div>
+          </div>
+          <div className="lg:col-span-5 flex justify-center">
+            <div className="glass-strong rounded-2xl p-4">
+              <div className="grid gap-3">
+                <StatRow label="Live APIs" value={String(liveTools.length)} />
+                <StatRow label="Sandbox tools" value={String(sandboxTools.length)} />
+                <StatRow label="Categories" value={String(CATEGORIES.length)} />
+                <StatRow label="Sign-up bonus" value={`+${25}`} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Categories */}
+      <section id="categories" className="scroll-mt-24 reveal mt-8 sm:mt-12" aria-labelledby="categories-heading">
         <h2 id="categories-heading" className="sr-only">
           Categories
         </h2>
@@ -95,7 +143,8 @@ function Index() {
         </div>
       </section>
 
-      <section id="tools" className="scroll-mt-24 pt-6" aria-labelledby="tools-heading">
+      {/* Tools */}
+      <section id="tools" className="scroll-mt-24 reveal mt-8 sm:mt-12" aria-labelledby="tools-heading">
         <div className="flex items-baseline justify-between gap-4">
           <h1 id="tools-heading" className="text-xl font-semibold tracking-tight sm:text-2xl">
             Directory
@@ -106,13 +155,13 @@ function Index() {
         </div>
 
         {waitingForFavorites ? (
-          <div className="mt-5 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {["a", "b", "c", "d", "e", "f"].map((key) => (
               <ToolCardSkeleton key={key} />
             ))}
           </div>
         ) : tools.length === 0 ? (
-          <div className="mt-6 flex flex-col items-center gap-3 rounded-xl border border-glass-border bg-card px-6 py-14 text-center">
+          <div className="mt-8 flex flex-col items-center gap-3 rounded-2xl border border-glass-border bg-card px-8 py-16 text-center">
             <SearchX className="size-6 text-muted-foreground" aria-hidden />
             <p className="text-sm font-medium">
               {category === "favorites" ? "No favorites yet" : "No tools in this category"}
@@ -127,10 +176,10 @@ function Index() {
             </Button>
           </div>
         ) : (
-          <div className="mt-6 space-y-8">
+          <div className="mt-8 space-y-8">
             {liveTools.length > 0 && (
               <div>
-                <div className="mb-3 flex items-center justify-between gap-3">
+                <div className="mb-4 flex items-center justify-between gap-3">
                   <h2 className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-foreground">
                     <span className="size-1.5 rounded-full bg-primary" aria-hidden />
                     Live endpoints
@@ -139,7 +188,7 @@ function Index() {
                     {liveTools.length}
                   </span>
                 </div>
-                <ul className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {liveTools.map((tool) => (
                     <li key={tool.id}>
                       <ToolCard tool={tool} />
@@ -151,7 +200,7 @@ function Index() {
 
             {sandboxTools.length > 0 && (
               <div>
-                <div className="mb-3 flex items-center justify-between gap-3">
+                <div className="mb-4 flex items-center justify-between gap-3">
                   <h2 className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground">
                     <span className="size-1.5 rounded-full bg-muted-foreground/50" aria-hidden />
                     Sandbox previews
@@ -160,7 +209,7 @@ function Index() {
                     {sandboxTools.length}
                   </span>
                 </div>
-                <ul className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {sandboxTools.map((tool) => (
                     <li key={tool.id}>
                       <ToolCard tool={tool} />
@@ -172,6 +221,15 @@ function Index() {
           </div>
         )}
       </section>
+    </div>
+  );
+}
+
+function StatRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-xl border border-glass-border bg-secondary p-3">
+      <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{label}</p>
+      <p className="mt-0.5 tabular-nums text-sm font-semibold text-foreground">{value}</p>
     </div>
   );
 }

@@ -204,7 +204,7 @@ function LoginPage() {
             </div>
           </div>
 
-          <div className="mt-5 flex items-center justify-between rounded-lg border border-glass-border bg-secondary px-4 py-3">
+          <div className="mt-5 flex items-center justify-between rounded-xl border border-glass-border bg-secondary px-4 py-3">
             <span className="text-sm text-muted-foreground">Coin balance</span>
             <span className="inline-flex items-center gap-2 font-semibold tabular-nums text-foreground">
               <CoinIcon className="w-5 text-[10px]" />
@@ -254,5 +254,3 @@ function LoginPage() {
     />
   );
 }
-
-

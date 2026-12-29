@@ -4,7 +4,6 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { downloadJson } from "@/lib/osint/export";
-import { createShare } from "@/lib/share";
 import { resultToText, type LookupResult } from "@/lib/osint/mock-data";
 
 const CHARS_PER_TICK = 3;
@@ -12,7 +11,7 @@ const TICK_MS = 22;
 
 export function ResultSkeleton() {
   return (
-    <div className="rounded-xl border border-glass-border bg-background/60 p-4" role="status" aria-label="Loading result">
+    <div className="rounded-2xl border border-glass-border bg-background/60 p-5" role="status" aria-label="Loading result">
       <div className="skeleton h-4 w-1/3 rounded" />
       <div className="mt-4 grid gap-3">
         {[70, 55, 80, 45, 62].map((width) => (
@@ -87,8 +86,16 @@ export function ResultCard({ result }: { result: LookupResult }) {
         toast.error("Could not create share link.");
         return;
       }
-      setShareUrl(json.url as string);
-      await navigator.clipboard.writeText(json.url as string);
+      const url =
+        typeof json === "object" && json !== null && typeof json.url === "string"
+          ? json.url
+          : "";
+      if (url === "") {
+        toast.error("Could not create share link.");
+        return;
+      }
+      setShareUrl(url);
+      await navigator.clipboard.writeText(url);
       toast.success("Share link copied (expires in 1 hour)");
     } catch {
       toast.error("Could not create share link.");
@@ -108,8 +115,8 @@ export function ResultCard({ result }: { result: LookupResult }) {
 
   return (
     <div>
-      <div className="rounded-xl border border-glass-border bg-background/65 p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-glass-border/80 pb-2.5">
+      <div className="rounded-2xl border border-glass-border bg-background/65 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-glass-border/80 pb-3">
           <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">
             {result.tool} record
           </h3>
@@ -119,7 +126,7 @@ export function ResultCard({ result }: { result: LookupResult }) {
         </div>
 
         {photos.length > 0 && (
-          <div className="mt-3 flex flex-wrap justify-center gap-3">
+          <div className="mt-4 flex flex-wrap justify-center gap-3">
             {photos.map((photo, index) => (
               <img
                 key={`${result.generatedAt}-${index}`}
@@ -127,15 +134,15 @@ export function ResultCard({ result }: { result: LookupResult }) {
                 alt={photos.length > 1 ? `Photo ${index + 1}` : "Profile photo"}
                 className={
                   photos.length === 1
-                    ? "block max-h-60 w-auto max-w-full rounded-none border border-glass-border object-contain shadow-soft"
-                    : "block max-h-48 w-auto max-w-full rounded-none border border-glass-border object-contain shadow-soft"
+                    ? "block max-h-64 w-auto max-w-full rounded-xl border border-glass-border object-contain shadow-soft"
+                    : "block max-h-48 w-auto max-w-full rounded-xl border border-glass-border object-contain shadow-soft"
                 }
               />
             ))}
           </div>
         )}
 
-        <dl className="mt-2 divide-y divide-glass-border/70">
+        <dl className="mt-3 divide-y divide-glass-border/70">
           {rows.map((row, index) => (
             <div
               key={`${row.label}-${index}`}
@@ -154,7 +161,7 @@ export function ResultCard({ result }: { result: LookupResult }) {
           ))}
         </dl>
       </div>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-4 flex flex-wrap gap-2">
         <Button type="button" variant="secondary" size="sm" onClick={copy}>
           <Copy aria-hidden /> Copy
         </Button>

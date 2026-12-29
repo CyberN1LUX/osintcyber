@@ -1,5 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Command, Database, Radio, ShieldCheck, Star } from "lucide-react";
+import {
+  Command,
+  Database,
+  Radio,
+  ShieldCheck,
+  Star,
+} from "lucide-react";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -53,34 +59,29 @@ const POINTS = [
 
 function About() {
   return (
-    <div className="mx-auto max-w-4xl px-4 pt-12 pb-20 sm:px-6 sm:pt-16 sm:pb-24">
-      <div className="border-b border-glass-border pb-6">
+    <div className="mx-auto max-w-4xl px-4 pt-12 pb-24 sm:px-6 sm:pt-16 sm:pb-28">
+      <div className="border-b border-glass-border pb-8">
         <p className="font-mono text-xs uppercase tracking-wider text-primary">System brief</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">About N1LUX OSINT</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
           A focused intelligence directory combining live Indian phone, Aadhaar, PM-JAY, and ration
           lookups with sandboxed OSINT utilities under one account and coin ledger.
         </p>
       </div>
 
-      <dl className="mt-8 divide-y divide-glass-border rounded-xl border border-glass-border bg-card">
+      <div className="mt-8 grid gap-4 lg:grid-cols-3">
         {POINTS.map((point) => (
-          <div
-            key={point.title}
-            className="grid gap-3 px-5 py-5 sm:grid-cols-[220px_minmax(0,1fr)] sm:items-start"
-          >
-            <dt className="flex items-center gap-2.5 text-sm font-semibold text-foreground">
-              <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-glass-border bg-background/60 text-primary">
-                <point.icon className="size-4" aria-hidden />
-              </span>
-              {point.title}
-            </dt>
-            <dd className="text-sm leading-relaxed text-muted-foreground">{point.body}</dd>
+          <div key={point.title} className="rounded-2xl border border-glass-border bg-card p-5">
+            <div className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-glass-border bg-background/60 text-primary mb-3">
+              <point.icon className="size-4" aria-hidden />
+            </div>
+            <h3 className="text-sm font-semibold tracking-tight text-foreground">{point.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{point.body}</p>
           </div>
         ))}
-      </dl>
+      </div>
 
-      <div className="glass mt-6 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="glass-strong mt-8 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-muted-foreground">
           Review usage rules and endpoint scope before running queries.
         </p>

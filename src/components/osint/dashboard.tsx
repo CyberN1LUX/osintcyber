@@ -19,9 +19,9 @@ const timeFormat = new Intl.DateTimeFormat("en", {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-glass-border bg-card p-4">
+    <div className="rounded-2xl border border-glass-border bg-card p-5">
       <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">{label}</p>
-      <p className="mt-1.5 truncate text-xl font-semibold tracking-tight tabular-nums">{value}</p>
+      <p className="mt-2 truncate text-2xl font-semibold tracking-tight tabular-nums">{value}</p>
     </div>
   );
 }
@@ -46,25 +46,25 @@ export function Dashboard() {
 
   if (!hydrated) {
     return (
-      <div className="grid gap-3.5 lg:grid-cols-2" aria-hidden>
-        <div className="skeleton h-72 rounded-xl" />
-        <div className="skeleton h-72 rounded-xl" />
+      <div className="grid gap-4 lg:grid-cols-2" aria-hidden>
+        <div className="skeleton h-80 rounded-2xl" />
+        <div className="skeleton h-80 rounded-2xl" />
       </div>
     );
   }
 
   return (
     <div className="grid gap-4">
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Link
           to={user !== null ? "/profile" : "/login"}
-          className="flex items-center justify-between gap-3 rounded-xl border border-glass-border bg-card p-4 transition-colors hover:border-primary/45 focus-visible:outline-2 focus-visible:outline-ring"
+          className="flex items-center justify-between gap-3 rounded-2xl border border-glass-border bg-card p-5 transition-colors hover:border-primary/45 focus-visible:outline-2 focus-visible:outline-ring"
         >
           <div className="min-w-0">
             <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
               {user !== null ? "Coin balance" : "Get started"}
             </p>
-            <p className="mt-1.5 truncate text-xl font-semibold tracking-tight tabular-nums">
+            <p className="mt-1.5 truncate text-2xl font-semibold tracking-tight tabular-nums">
               {user !== null ? `${coins} Coins` : `${SIGNUP_BONUS_COINS} free coins`}
             </p>
             <p className="mt-0.5 truncate text-xs text-primary">
@@ -82,8 +82,8 @@ export function Dashboard() {
         <Stat label="Most used tool" value={top?.name ?? "None yet"} />
       </div>
 
-      <div className="grid gap-3.5 lg:grid-cols-2">
-        <section className="rounded-xl border border-glass-border bg-card p-5" aria-labelledby="recent-heading">
+      <div className="grid gap-4 lg:grid-cols-2">
+        <section className="rounded-2xl border border-glass-border bg-card p-5" aria-labelledby="recent-heading">
           <div className="flex items-center justify-between gap-3">
             <h3 id="recent-heading" className="text-base font-semibold">
               Recent searches
@@ -95,7 +95,7 @@ export function Dashboard() {
             )}
           </div>
           {prefs.history.length === 0 ? (
-            <div className="flex h-56 flex-col items-center justify-center gap-2 text-center text-sm text-muted-foreground">
+            <div className="flex h-64 flex-col items-center justify-center gap-2 text-center text-sm text-muted-foreground">
               <History className="size-6" aria-hidden />
               <p>Your recent searches will appear here.</p>
             </div>
@@ -109,7 +109,7 @@ export function Dashboard() {
                     <button
                       type="button"
                       onClick={() => openTool(tool.id, entry.query)}
-                      className="grid w-full cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-lg px-2 py-2.5 text-left text-sm transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
+                      className="grid w-full cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl px-3 py-3 text-left text-sm transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
                     >
                       <tool.icon className="size-4 text-primary" aria-hidden />
                       <span className="min-w-0">
@@ -130,12 +130,12 @@ export function Dashboard() {
           )}
         </section>
 
-        <section className="rounded-xl border border-glass-border bg-card p-5" aria-labelledby="usage-heading">
+        <section className="rounded-2xl border border-glass-border bg-card p-5" aria-labelledby="usage-heading">
           <h3 id="usage-heading" className="text-base font-semibold">
             Tool usage
           </h3>
           <p className="mt-1 text-xs text-muted-foreground">Lookups per tool on this device.</p>
-          <div className="mt-3">
+          <div className="mt-4">
             <UsageChart bars={bars} />
           </div>
         </section>

@@ -7,14 +7,16 @@ const footerLink =
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 px-3 pb-6 sm:px-6">
+    <footer className="mt-24 px-3 pb-8 sm:px-6">
       <div className="glass mx-auto flex max-w-6xl flex-col gap-6 p-6 md:flex-row md:items-center md:justify-between">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
             <LogoMark className="size-8" />
             <span className="font-semibold">N1LUX OSINT</span>
           </div>
-          <p className="mt-3 text-sm text-muted-foreground">Live phone, identity, and network lookups alongside sandboxed OSINT previews.</p>
+          <p className="mt-3 text-sm text-muted-foreground">
+            Live phone, identity, and network lookups alongside sandboxed OSINT previews.
+          </p>
           <p className="mt-1 text-xs text-muted-foreground">
             Results are sample data unless marked Live API.
           </p>
@@ -31,6 +33,11 @@ export function SiteFooter() {
               Disclaimer
             </Link>
           </nav>
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            <span>N1LUX</span>
+            <span aria-hidden>·</span>
+            <span>OSINT directory</span>
+          </div>
         </div>
       </div>
     </footer>

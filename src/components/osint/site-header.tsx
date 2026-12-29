@@ -8,6 +8,7 @@ import {
   Info,
   LogIn,
   LogOut,
+  FileText,
   Menu,
   Search,
   User,
@@ -41,7 +42,7 @@ function NavMenu() {
       <DropdownMenuTrigger className={iconButton} aria-label="Open navigation menu">
         <Menu className="size-4" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-52 glass-strong p-1.5">
+      <DropdownMenuContent align="end" className="w-56 glass-strong p-1.5">
         <DropdownMenuItem asChild className="cursor-pointer rounded-lg">
           <Link to="/">
             <Home aria-hidden />
@@ -72,6 +73,12 @@ function NavMenu() {
             About
           </Link>
         </DropdownMenuItem>
+        <DropdownMenuItem asChild className="cursor-pointer rounded-lg">
+          <Link to="/disclaimer">
+            <FileText aria-hidden />
+            Disclaimer
+          </Link>
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -100,7 +107,7 @@ function AccountControls() {
     return (
       <Link
         to="/login"
-        className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-primary px-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         <LogIn className="size-4" aria-hidden />
         <span>Sign in</span>
@@ -142,22 +149,18 @@ function AccountControls() {
       <Link
         to="/profile"
         aria-label={`${coins} coins${dailyBonusAvailable ? ", daily bonus available" : ""}`}
-        className="relative inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-glass-border bg-secondary px-2.5 text-sm font-semibold tabular-nums text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="relative inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-glass-border bg-secondary px-2.5 text-sm font-semibold tabular-nums text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         <CoinIcon className="w-5 text-[10px]" />
         <span>{coins}</span>
         {dailyBonusAvailable && (
-          <span
-            className="size-1.5 rounded-full bg-primary"
-            title="Daily bonus available"
-            aria-hidden
-          />
+          <span className="size-1.5 rounded-full bg-primary" title="Daily bonus available" aria-hidden />
         )}
       </Link>
 
       <DropdownMenu>
         <DropdownMenuTrigger
-          className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-glass-border bg-secondary px-2 pr-2.5 text-sm text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-glass-border bg-secondary px-2 pr-2.5 text-sm text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           aria-label={`Account menu for ${displayName}`}
         >
           <Avatar className="size-7 border border-glass-border">
@@ -169,7 +172,7 @@ function AccountControls() {
           <span className="hidden max-w-28 truncate font-medium md:inline">{displayName}</span>
           <ChevronDown className="size-3.5 text-muted-foreground" aria-hidden />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-60 glass-strong p-1.5">
+        <DropdownMenuContent align="end" className="w-64 glass-strong p-1.5">
           <DropdownMenuLabel className="px-2.5 py-2">
             <p className="truncate text-sm font-semibold">{displayName}</p>
             <p className="truncate text-xs font-normal text-muted-foreground">{user.email}</p>
@@ -220,7 +223,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2 sm:gap-3">
           <Link
             to="/"
-            className="flex shrink-0 items-center gap-2 rounded-xl pr-2 focus-visible:outline-2 focus-visible:outline-ring"
+            className="flex shrink-0 items-center gap-2.5 rounded-xl pr-2 focus-visible:outline-2 focus-visible:outline-ring"
           >
             <LogoMark />
             <span className="text-base font-semibold tracking-tight">N1LUX OSINT</span>
@@ -229,7 +232,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
-            className="ml-auto hidden h-9 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-lg border border-glass-border bg-secondary px-3 text-sm text-muted-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring sm:flex sm:max-w-xs"
+            className="ml-auto hidden h-9 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-xl border border-glass-border bg-secondary px-3 text-sm text-muted-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring sm:flex sm:max-w-xs"
           >
             <Search className="size-4 shrink-0" aria-hidden />
             <span className="min-w-0 flex-1 truncate text-left">Search tools</span>

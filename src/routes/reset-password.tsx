@@ -60,14 +60,14 @@ function ResetPasswordPage() {
   if (loading) {
     return (
       <div className="mx-auto max-w-md px-4 pb-16 pt-16 sm:px-6 sm:pt-24">
-        <div className="skeleton h-72 rounded-xl" aria-hidden />
+        <div className="skeleton h-80 rounded-2xl" aria-hidden />
       </div>
     );
   }
 
   if (user === null) {
     return (
-      <div className="relative flex min-h-[calc(100vh-12rem)] items-center justify-center px-4 py-12 sm:px-6">
+      <div className="relative flex min-h-[calc(100vh-8rem)] items-center justify-center px-4 py-12 sm:px-6">
         <AuthDotBackdrop />
         <div className="glass-strong relative z-10 w-full max-w-md p-6 text-center sm:p-8">
           <span className="mx-auto inline-flex size-11 items-center justify-center rounded-lg border border-glass-border bg-secondary text-primary">
