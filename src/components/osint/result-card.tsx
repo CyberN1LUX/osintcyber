@@ -1,9 +1,10 @@
-import { Copy, Download } from "lucide-react";
+import { Copy, Download, Share2, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { downloadJson } from "@/lib/osint/export";
+import { createShare } from "@/lib/share";
 import { resultToText, type LookupResult } from "@/lib/osint/mock-data";
 
 const CHARS_PER_TICK = 3;
@@ -70,6 +71,32 @@ export function ResultCard({ result }: { result: LookupResult }) {
     toast.success("JSON file downloaded");
   };
 
+  const [shareUrl, setShareUrl] = useState<string | null>(null);
+  const [sharing, setSharing] = useState(false);
+
+  const share = async () => {
+    setSharing(true);
+    try {
+      const res = await fetch("/api/share/create", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ result, ttlSeconds: 3600 }),
+      });
+      const json = await res.json();
+      if (!res.ok || json.ok !== true) {
+        toast.error("Could not create share link.");
+        return;
+      }
+      setShareUrl(json.url as string);
+      await navigator.clipboard.writeText(json.url as string);
+      toast.success("Share link copied (expires in 1 hour)");
+    } catch {
+      toast.error("Could not create share link.");
+    } finally {
+      setSharing(false);
+    }
+  };
+
   const rows = result.fields.map((field, index) => {
     const start = starts[index] ?? 0;
     const end = start + field.value.length;
@@ -134,6 +161,37 @@ export function ResultCard({ result }: { result: LookupResult }) {
         <Button type="button" variant="secondary" size="sm" onClick={download}>
           <Download aria-hidden /> Download JSON
         </Button>
+        <Button
+          type="button"
+          variant="secondary"
+          size="sm"
+          disabled={sharing}
+          onClick={share}
+        >
+          {sharing ? "Creating..." : (
+            <>
+              <Share2 aria-hidden /> Share link
+            </>
+          )}
+        </Button>
+        {shareUrl !== null && (
+          <div className="flex items-center gap-2">
+            <input
+              readOnly
+              value={shareUrl}
+              className="flex-1 h-9 rounded-lg border border-glass-border bg-secondary px-3 text-xs font-mono text-foreground"
+            />
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={() => setShareUrl(null)}
+              className="h-9 rounded-lg p-1.5"
+            >
+              <X className="size-4" aria-hidden />
+            </Button>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -31,6 +31,8 @@ import { Route as ApiMeraRationFinishRouteImport } from './routes/api/mera-ratio
 import { Route as ApiMeraRationLookupRouteImport } from './routes/api/mera-ration/lookup'
 import { Route as ApiMeraRationStartRouteImport } from './routes/api/mera-ration/start'
 import { Route as ApiMeraRationTokenizeRouteImport } from './routes/api/mera-ration/tokenize'
+import { Route as ApiShareCreateRouteImport } from './routes/api/share/create'
+import { Route as ApiShareRetrieveRouteImport } from './routes/api/share/retrieve'
 import { Route as ApiTruecallerBulkRouteImport } from './routes/api/truecaller/bulk'
 import { Route as ApiTruecallerNormalizeRouteImport } from './routes/api/truecaller/normalize'
 import { Route as ApiTruecallerSearchRouteImport } from './routes/api/truecaller/search'
@@ -146,6 +148,16 @@ const ApiMeraRationTokenizeRoute = ApiMeraRationTokenizeRouteImport.update({
   path: '/api/mera-ration/tokenize',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiShareCreateRoute = ApiShareCreateRouteImport.update({
+  id: '/api/share/create',
+  path: '/api/share/create',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiShareRetrieveRoute = ApiShareRetrieveRouteImport.update({
+  id: '/api/share/retrieve',
+  path: '/api/share/retrieve',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiTruecallerBulkRoute = ApiTruecallerBulkRouteImport.update({
   id: '/api/truecaller/bulk',
   path: '/api/truecaller/bulk',
@@ -190,6 +202,8 @@ export interface FileRoutesByFullPath {
   '/api/mera-ration/lookup': typeof ApiMeraRationLookupRoute
   '/api/mera-ration/start': typeof ApiMeraRationStartRoute
   '/api/mera-ration/tokenize': typeof ApiMeraRationTokenizeRoute
+  '/api/share/create': typeof ApiShareCreateRoute
+  '/api/share/retrieve': typeof ApiShareRetrieveRoute
   '/api/truecaller/bulk': typeof ApiTruecallerBulkRoute
   '/api/truecaller/normalize': typeof ApiTruecallerNormalizeRoute
   '/api/truecaller/search': typeof ApiTruecallerSearchRoute
@@ -218,6 +232,8 @@ export interface FileRoutesByTo {
   '/api/mera-ration/lookup': typeof ApiMeraRationLookupRoute
   '/api/mera-ration/start': typeof ApiMeraRationStartRoute
   '/api/mera-ration/tokenize': typeof ApiMeraRationTokenizeRoute
+  '/api/share/create': typeof ApiShareCreateRoute
+  '/api/share/retrieve': typeof ApiShareRetrieveRoute
   '/api/truecaller/bulk': typeof ApiTruecallerBulkRoute
   '/api/truecaller/normalize': typeof ApiTruecallerNormalizeRoute
   '/api/truecaller/search': typeof ApiTruecallerSearchRoute
@@ -247,6 +263,8 @@ export interface FileRoutesById {
   '/api/mera-ration/lookup': typeof ApiMeraRationLookupRoute
   '/api/mera-ration/start': typeof ApiMeraRationStartRoute
   '/api/mera-ration/tokenize': typeof ApiMeraRationTokenizeRoute
+  '/api/share/create': typeof ApiShareCreateRoute
+  '/api/share/retrieve': typeof ApiShareRetrieveRoute
   '/api/truecaller/bulk': typeof ApiTruecallerBulkRoute
   '/api/truecaller/normalize': typeof ApiTruecallerNormalizeRoute
   '/api/truecaller/search': typeof ApiTruecallerSearchRoute
@@ -277,6 +295,8 @@ export interface FileRouteTypes {
     | '/api/mera-ration/lookup'
     | '/api/mera-ration/start'
     | '/api/mera-ration/tokenize'
+    | '/api/share/create'
+    | '/api/share/retrieve'
     | '/api/truecaller/bulk'
     | '/api/truecaller/normalize'
     | '/api/truecaller/search'
@@ -305,6 +325,8 @@ export interface FileRouteTypes {
     | '/api/mera-ration/lookup'
     | '/api/mera-ration/start'
     | '/api/mera-ration/tokenize'
+    | '/api/share/create'
+    | '/api/share/retrieve'
     | '/api/truecaller/bulk'
     | '/api/truecaller/normalize'
     | '/api/truecaller/search'
@@ -333,6 +355,8 @@ export interface FileRouteTypes {
     | '/api/mera-ration/lookup'
     | '/api/mera-ration/start'
     | '/api/mera-ration/tokenize'
+    | '/api/share/create'
+    | '/api/share/retrieve'
     | '/api/truecaller/bulk'
     | '/api/truecaller/normalize'
     | '/api/truecaller/search'
@@ -362,6 +386,8 @@ export interface RootRouteChildren {
   ApiMeraRationLookupRoute: typeof ApiMeraRationLookupRoute
   ApiMeraRationStartRoute: typeof ApiMeraRationStartRoute
   ApiMeraRationTokenizeRoute: typeof ApiMeraRationTokenizeRoute
+  ApiShareCreateRoute: typeof ApiShareCreateRoute
+  ApiShareRetrieveRoute: typeof ApiShareRetrieveRoute
   ApiTruecallerBulkRoute: typeof ApiTruecallerBulkRoute
   ApiTruecallerNormalizeRoute: typeof ApiTruecallerNormalizeRoute
   ApiTruecallerSearchRoute: typeof ApiTruecallerSearchRoute
@@ -524,6 +550,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiMeraRationTokenizeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/share/create': {
+      id: '/api/share/create'
+      path: '/api/share/create'
+      fullPath: '/api/share/create'
+      preLoaderRoute: typeof ApiShareCreateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/share/retrieve': {
+      id: '/api/share/retrieve'
+      path: '/api/share/retrieve'
+      fullPath: '/api/share/retrieve'
+      preLoaderRoute: typeof ApiShareRetrieveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/truecaller/bulk': {
       id: '/api/truecaller/bulk'
       path: '/api/truecaller/bulk'
@@ -578,6 +618,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiMeraRationLookupRoute: ApiMeraRationLookupRoute,
   ApiMeraRationStartRoute: ApiMeraRationStartRoute,
   ApiMeraRationTokenizeRoute: ApiMeraRationTokenizeRoute,
+  ApiShareCreateRoute: ApiShareCreateRoute,
+  ApiShareRetrieveRoute: ApiShareRetrieveRoute,
   ApiTruecallerBulkRoute: ApiTruecallerBulkRoute,
   ApiTruecallerNormalizeRoute: ApiTruecallerNormalizeRoute,
   ApiTruecallerSearchRoute: ApiTruecallerSearchRoute,
