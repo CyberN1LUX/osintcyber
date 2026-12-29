@@ -71,10 +71,7 @@ export function ToolCard({ tool }: { tool: Tool }) {
             )}
           >
             Open
-            <ArrowUpRight
-              className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              aria-hidden
-            />
+            <ArrowUpRight className="size-3.5" aria-hidden />
           </span>
         </span>
       </button>
@@ -86,15 +83,15 @@ export function ToolCardSkeleton() {
   return (
     <div className="flex h-full flex-col rounded-xl border border-glass-border bg-card p-4" aria-hidden>
       <div className="flex items-center gap-3">
-        <div className="skeleton-shimmer size-9 rounded-lg" />
+        <div className="skeleton size-9 rounded-lg" />
         <div className="flex-1 space-y-1.5">
-          <div className="skeleton-shimmer h-3.5 w-2/3 rounded" />
-          <div className="skeleton-shimmer h-2.5 w-16 rounded" />
+          <div className="skeleton h-3.5 w-2/3 rounded" />
+          <div className="skeleton h-2.5 w-16 rounded" />
         </div>
       </div>
-      <div className="skeleton-shimmer mt-4 h-3 w-full rounded" />
-      <div className="skeleton-shimmer mt-2 h-3 w-4/5 rounded" />
-      <div className="skeleton-shimmer mt-5 h-3 w-1/3 rounded" />
+      <div className="skeleton mt-4 h-3 w-full rounded" />
+      <div className="skeleton mt-2 h-3 w-4/5 rounded" />
+      <div className="skeleton mt-5 h-3 w-1/3 rounded" />
     </div>
   );
 }

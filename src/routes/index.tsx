@@ -67,7 +67,7 @@ function Index() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 pt-12 pb-20 sm:px-6 sm:pt-16 sm:pb-24">
       <section id="categories" className="scroll-mt-24 pt-6" aria-labelledby="categories-heading">
         <h2 id="categories-heading" className="sr-only">
           Categories

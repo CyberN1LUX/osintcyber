@@ -12,12 +12,12 @@ const TICK_MS = 22;
 export function ResultSkeleton() {
   return (
     <div className="rounded-xl border border-glass-border bg-background/60 p-4" role="status" aria-label="Loading result">
-      <div className="skeleton-shimmer h-4 w-1/3 rounded" />
+      <div className="skeleton h-4 w-1/3 rounded" />
       <div className="mt-4 grid gap-3">
         {[70, 55, 80, 45, 62].map((width) => (
           <div key={width} className="flex items-center justify-between gap-6">
-            <div className="skeleton-shimmer h-3 w-24 rounded" />
-            <div className="skeleton-shimmer h-3 rounded" style={{ width: `${width}%` }} />
+            <div className="skeleton h-3 w-24 rounded" />
+            <div className="skeleton h-3 rounded" style={{ width: `${width}%` }} />
           </div>
         ))}
       </div>

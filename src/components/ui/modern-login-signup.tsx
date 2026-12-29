@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 export function AuthDotBackdrop() {
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden>
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,color-mix(in_oklab,var(--background)_45%,transparent)_100%)]" />
+      <div className="absolute inset-0 bg-background/80" />
     </div>
   );
 }

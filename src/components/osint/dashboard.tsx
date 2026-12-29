@@ -47,8 +47,8 @@ export function Dashboard() {
   if (!hydrated) {
     return (
       <div className="grid gap-3.5 lg:grid-cols-2" aria-hidden>
-        <div className="skeleton-shimmer h-72 rounded-xl" />
-        <div className="skeleton-shimmer h-72 rounded-xl" />
+        <div className="skeleton h-72 rounded-xl" />
+        <div className="skeleton h-72 rounded-xl" />
       </div>
     );
   }

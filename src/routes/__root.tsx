@@ -145,7 +145,7 @@ function RootComponent() {
               alt=""
               className="h-full w-full scale-[1.03] object-cover object-top opacity-50 blur-[3px]"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/45 to-background/85" />
+            <div className="absolute inset-0 bg-background/90" />
           </div>
           <div className="flex min-h-screen flex-col">
             <SiteHeader />

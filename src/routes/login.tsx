@@ -187,7 +187,7 @@ function LoginPage() {
 
   if (!loading && user !== null) {
     return (
-      <div className="relative flex min-h-[calc(100vh-10rem)] items-center justify-center px-4 py-12 sm:px-6">
+      <div className="relative flex min-h-[calc(100vh-12rem)] items-center justify-center px-4 py-12 sm:px-6">
         <AuthDotBackdrop />
         <div className="glass-strong relative z-10 w-full max-w-md p-6 sm:p-8">
           <div className="flex items-center gap-4">
@@ -208,7 +208,7 @@ function LoginPage() {
             <span className="text-sm text-muted-foreground">Coin balance</span>
             <span className="inline-flex items-center gap-2 font-semibold tabular-nums text-foreground">
               <CoinIcon className="w-5 text-[10px]" />
-              {coins} Coins
+              {coins} coins
             </span>
           </div>
 

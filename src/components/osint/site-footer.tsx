@@ -14,9 +14,9 @@ export function SiteFooter() {
             <LogoMark className="size-8" />
             <span className="font-semibold">N1LUX OSINT</span>
           </div>
-          <p className="mt-3 text-sm text-muted-foreground">For educational/demo purposes only.</p>
+          <p className="mt-3 text-sm text-muted-foreground">Live phone, identity, and network lookups alongside sandboxed OSINT previews.</p>
           <p className="mt-1 text-xs text-muted-foreground">
-            Every result is built-in sample data. No real lookups are made.
+            Results are sample data unless marked Live API.
           </p>
         </div>
         <div className="flex flex-col items-start gap-4 md:items-end">

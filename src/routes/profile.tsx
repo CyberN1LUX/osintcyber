@@ -4,9 +4,7 @@ import {
   Check,
   Gift,
   KeyRound,
-  Lock,
   LogOut,
-  Package,
   Trash2,
   User as UserIcon,
 } from "lucide-react";
@@ -22,7 +20,6 @@ import {
   DAILY_BONUS_COINS,
   DISPLAY_NAME_MAX_LENGTH,
   LOOKUP_COIN_COST,
-  PLANNED_COIN_PACKS,
   SIGNUP_BONUS_COINS,
   validateDisplayName,
   validatePassword,
@@ -195,8 +192,8 @@ function ProfilePage() {
     return (
       <div className="mx-auto max-w-4xl px-4 pb-16 pt-12 sm:px-6">
         <div className="grid gap-5 lg:grid-cols-2" aria-hidden>
-          <div className="skeleton-shimmer h-72 rounded-xl" />
-          <div className="skeleton-shimmer h-72 rounded-xl" />
+          <div className="skeleton h-72 rounded-xl" />
+          <div className="skeleton h-72 rounded-xl" />
         </div>
       </div>
     );
@@ -236,7 +233,7 @@ function ProfilePage() {
   const hasCustomAvatar = typeof profile?.avatar_path === "string" && profile.avatar_path !== "";
 
   return (
-    <div className="mx-auto max-w-4xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
+    <div className="mx-auto max-w-4xl px-4 pt-12 pb-20 sm:px-6 sm:pt-16 sm:pb-24">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-glass-border pb-6">
         <div>
           <p className="font-mono text-xs uppercase tracking-wider text-primary">Account ledger</p>
@@ -452,41 +449,6 @@ function ProfilePage() {
           </form>
         </section>
 
-        <section className="rounded-xl border border-glass-border bg-card p-6" aria-labelledby="packs-card-heading">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              <Package className="size-4 text-primary" aria-hidden />
-              <h2 id="packs-card-heading" className="text-base font-semibold">
-                Coin packs
-              </h2>
-            </div>
-            <span className="inline-flex items-center gap-1 rounded-md border border-glass-border bg-secondary px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-              <Lock className="size-3" aria-hidden />
-              Coming next
-            </span>
-          </div>
-          <p className="mt-1 text-xs text-muted-foreground">
-            Pack purchases will go live once payment setup and pack prices are added.
-          </p>
-
-          <ul className="mt-5 divide-y divide-glass-border rounded-lg border border-glass-border bg-background/40">
-            {PLANNED_COIN_PACKS.map((pack) => (
-              <li
-                key={pack.id}
-                className="flex items-center justify-between gap-3 px-4 py-3 opacity-85"
-              >
-                <div>
-                  <p className="text-sm font-medium">{pack.name}</p>
-                  <p className="text-xs text-muted-foreground">{pack.bonusLabel}</p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-xs font-semibold tabular-nums text-primary">
-                  <CoinIcon className="w-4 text-[10px]" animate={false} />
-                  {pack.coins}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
       </div>
     </div>
   );
