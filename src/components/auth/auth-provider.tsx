@@ -166,7 +166,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         email: email.trim(),
         password,
       });
-      if (error) return { ok: false, error: error.message };
+      // Uniform message: never reveal whether the email exists, the password is wrong,
+      // or the email is unconfirmed. All failures look identical to the caller.
+      if (error) return { ok: false, error: "Invalid email or password." };
       return { ok: true };
     },
     [],
@@ -184,7 +186,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           ...(redirectTo !== undefined ? { emailRedirectTo: redirectTo } : {}),
         },
       });
-      if (error) return { ok: false, error: error.message };
+      // Uniform message: never reveal whether the email is already registered.
+      if (error) return { ok: false, error: "Could not create account. Try again." };
       return { ok: true, needsEmailConfirmation: data.session === null };
     },
     [],
