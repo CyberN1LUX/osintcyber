@@ -169,7 +169,7 @@ function ToolLookup({
       <div className="flex flex-wrap items-center gap-2">
         {unlimited ? (
           <span className="inline-flex items-center gap-1.5 rounded-lg border border-primary/35 bg-primary/10 px-2.5 py-1 font-mono text-xs font-medium text-primary">
-            N1LUX Unlimited Access
+            Unlimited Access
           </span>
         ) : user !== null ? (
           <span className="inline-flex items-center gap-1.5 rounded-lg border border-glass-border bg-secondary px-2.5 py-1 font-mono text-xs font-medium tabular-nums text-foreground">
@@ -268,21 +268,8 @@ function ToolLookup({
 
 /** The lookup dialog. Rendered once in the root layout; any page can open a tool. */
 export function ToolModal() {
-  const { launch, closeTool, unlimited, activateAccessKey, deactivateAccessKey } = useOsint();
-  const [accessKey, setAccessKey] = useState("");
-  const [keyError, setKeyError] = useState<string | null>(null);
+  const { launch, closeTool } = useOsint();
   const tool = launch === null ? undefined : getTool(launch.toolId);
-
-  const unlock = (event: FormEvent) => {
-    event.preventDefault();
-    if (!activateAccessKey(accessKey)) {
-      setKeyError("Invalid access key.");
-      return;
-    }
-    setKeyError(null);
-    setAccessKey("");
-    toast.success("N1LUX unlimited access activated.");
-  };
 
   return (
     <Dialog
@@ -294,42 +281,6 @@ export function ToolModal() {
       <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-xl">
         {tool !== undefined && launch !== null && (
           <>
-            {unlimited ? (
-              <div className="flex items-center justify-between gap-2 rounded-lg border border-primary/35 bg-primary/10 px-3 py-1.5 text-xs text-primary">
-                <span>N1LUX Unlimited Access active (no coins, no rate limit)</span>
-                <button
-                  type="button"
-                  onClick={deactivateAccessKey}
-                  className="cursor-pointer underline underline-offset-2"
-                >
-                  Remove
-                </button>
-              </div>
-            ) : (
-              <form
-                onSubmit={unlock}
-                className="flex flex-wrap items-center gap-2 rounded-lg border border-glass-border bg-secondary px-3 py-1.5 text-xs"
-              >
-                <label htmlFor="owner-access-key" className="text-muted-foreground">
-                  Access key
-                </label>
-                <input
-                  id="owner-access-key"
-                  value={accessKey}
-                  onChange={(event) => {
-                    setAccessKey(event.target.value);
-                    setKeyError(null);
-                  }}
-                  placeholder="N1LUX"
-                  autoComplete="off"
-                  className="h-7 min-w-24 flex-1 rounded border border-glass-border bg-background px-2 font-mono uppercase"
-                />
-                <Button type="submit" size="sm" className="h-7 px-2.5 text-xs">
-                  Unlock
-                </Button>
-                {keyError !== null && <span className="w-full text-destructive">{keyError}</span>}
-              </form>
-            )}
             {isLiveTool(tool.id) ? (
               <LiveToolLookup
                 key={`${tool.id}-${launch.nonce}`}

@@ -101,7 +101,7 @@ function GateNotice({
     return (
       <div className="flex justify-center">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-          N1LUX Unlimited Access
+          Unlimited Access
         </span>
       </div>
     );

@@ -16,6 +16,7 @@ import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ApiAccessRouteImport } from './routes/api/access'
 import { Route as ApiAyushmanAadhaarRouteImport } from './routes/api/ayushman/aadhaar'
 import { Route as ApiAyushmanAbhaRouteImport } from './routes/api/ayushman/abha'
 import { Route as ApiAyushmanPhotoRouteImport } from './routes/api/ayushman/photo'
@@ -68,6 +69,11 @@ const ProfileRoute = ProfileRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAccessRoute = ApiAccessRouteImport.update({
+  id: '/api/access',
+  path: '/api/access',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAyushmanAadhaarRoute = ApiAyushmanAadhaarRouteImport.update({
@@ -169,6 +175,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/api/access': typeof ApiAccessRoute
   '/api/ayushman/aadhaar': typeof ApiAyushmanAadhaarRoute
   '/api/ayushman/abha': typeof ApiAyushmanAbhaRoute
   '/api/ayushman/photo': typeof ApiAyushmanPhotoRoute
@@ -196,6 +203,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/api/access': typeof ApiAccessRoute
   '/api/ayushman/aadhaar': typeof ApiAyushmanAadhaarRoute
   '/api/ayushman/abha': typeof ApiAyushmanAbhaRoute
   '/api/ayushman/photo': typeof ApiAyushmanPhotoRoute
@@ -224,6 +232,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/api/access': typeof ApiAccessRoute
   '/api/ayushman/aadhaar': typeof ApiAyushmanAadhaarRoute
   '/api/ayushman/abha': typeof ApiAyushmanAbhaRoute
   '/api/ayushman/photo': typeof ApiAyushmanPhotoRoute
@@ -253,6 +262,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/profile'
     | '/reset-password'
+    | '/api/access'
     | '/api/ayushman/aadhaar'
     | '/api/ayushman/abha'
     | '/api/ayushman/photo'
@@ -280,6 +290,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/profile'
     | '/reset-password'
+    | '/api/access'
     | '/api/ayushman/aadhaar'
     | '/api/ayushman/abha'
     | '/api/ayushman/photo'
@@ -307,6 +318,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/profile'
     | '/reset-password'
+    | '/api/access'
     | '/api/ayushman/aadhaar'
     | '/api/ayushman/abha'
     | '/api/ayushman/photo'
@@ -335,6 +347,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   ProfileRoute: typeof ProfileRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ApiAccessRoute: typeof ApiAccessRoute
   ApiAyushmanAadhaarRoute: typeof ApiAyushmanAadhaarRoute
   ApiAyushmanAbhaRoute: typeof ApiAyushmanAbhaRoute
   ApiAyushmanPhotoRoute: typeof ApiAyushmanPhotoRoute
@@ -404,6 +417,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/access': {
+      id: '/api/access'
+      path: '/api/access'
+      fullPath: '/api/access'
+      preLoaderRoute: typeof ApiAccessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/ayushman/aadhaar': {
@@ -543,6 +563,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   ProfileRoute: ProfileRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ApiAccessRoute: ApiAccessRoute,
   ApiAyushmanAadhaarRoute: ApiAyushmanAadhaarRoute,
   ApiAyushmanAbhaRoute: ApiAyushmanAbhaRoute,
   ApiAyushmanPhotoRoute: ApiAyushmanPhotoRoute,

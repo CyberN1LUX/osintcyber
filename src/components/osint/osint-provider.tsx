@@ -4,14 +4,10 @@ import type { ReactNode } from "react";
 import { activeStamps, checkRate, RATE_LIMIT, RATE_WINDOW_MS } from "@/lib/osint/rate-limit";
 import {
   DEFAULT_PREFS,
-  isValidAccessKey,
-  loadAccessKey,
   loadPrefs,
   recordSearch as addSearch,
-  saveAccessKey,
   savePrefs,
   toggleFavorite as flipFavorite,
-  UNLIMITED_ACCESS_KEY,
   type Prefs,
 } from "@/lib/osint/storage";
 import type { ToolId } from "@/lib/osint/tools";
@@ -32,10 +28,10 @@ type OsintContextValue = {
   setPaletteOpen: (open: boolean) => void;
   rateRemaining: number;
   consumeRate: () => { allowed: boolean; retryInSec: number };
-  /** True when the N1LUX unlimited access key is active on this device. */
+  /** True when unlimited owner access is active for this browser session. */
   unlimited: boolean;
-  activateAccessKey: (key: string) => boolean;
-  deactivateAccessKey: () => void;
+  activateAccessKey: (key: string) => Promise<boolean>;
+  deactivateAccessKey: () => Promise<void>;
 };
 
 const OsintContext = createContext<OsintContextValue | null>(null);
@@ -50,15 +46,67 @@ export function OsintProvider({ children }: { children: ReactNode }) {
   const stamps = useRef<number[]>([]);
   const timers = useRef(new Set<number>());
 
+  const activateAccessKey = useCallback(async (key: string): Promise<boolean> => {
+    try {
+      const res = await fetch("/api/access", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ key }),
+      });
+      if (!res.ok) return false;
+      setUnlimited(true);
+      return true;
+    } catch {
+      return false;
+    }
+  }, []);
+
+  const deactivateAccessKey = useCallback(async (): Promise<void> => {
+    try {
+      await fetch("/api/access", { method: "DELETE", credentials: "same-origin" });
+    } catch {
+      // Ignore network errors; local state still resets.
+    }
+    setUnlimited(false);
+  }, []);
+
   useEffect(() => {
     setPrefs(loadPrefs());
-    setUnlimited(loadAccessKey() === UNLIMITED_ACCESS_KEY);
     setHydrated(true);
     const pending = timers.current;
+
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch("/api/access", { credentials: "same-origin" });
+        const data: unknown = await res.json();
+        const active =
+          typeof data === "object" &&
+          data !== null &&
+          "unlimited" in data &&
+          data["unlimited"] === true;
+        if (!cancelled) setUnlimited(active);
+        const queryKey = new URLSearchParams(window.location.search).get("key");
+        if (!active && queryKey !== null && !cancelled) {
+          const ok = await activateAccessKey(queryKey);
+          if (ok && !cancelled) {
+            const url = new URL(window.location.href);
+            url.searchParams.delete("key");
+            url.hash = "";
+            window.history.replaceState(null, "", url.toString());
+          }
+        }
+      } catch {
+        // Access check is best-effort; the app still loads.
+      }
+    })();
+
     return () => {
+      cancelled = true;
       for (const id of pending) window.clearTimeout(id);
     };
-  }, []);
+  }, [activateAccessKey]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -111,18 +159,6 @@ export function OsintProvider({ children }: { children: ReactNode }) {
       timers.current.add(id);
     }
     return { allowed: result.allowed, retryInSec: result.retryInSec };
-  }, []);
-
-  const activateAccessKey = useCallback((key: string): boolean => {
-    if (!isValidAccessKey(key)) return false;
-    saveAccessKey(UNLIMITED_ACCESS_KEY);
-    setUnlimited(true);
-    return true;
-  }, []);
-
-  const deactivateAccessKey = useCallback(() => {
-    saveAccessKey("");
-    setUnlimited(false);
   }, []);
 
   const value = useMemo<OsintContextValue>(
