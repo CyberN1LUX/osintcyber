@@ -105,23 +105,25 @@ export function resolveIdType(value: string): string {
 
 function nonce(): string {
   const now = new Date();
-  const days = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
-  const day = days[now.getDay()]?.slice(0, 2) ?? "MO";
+  // dayjs short weekday name (Su/Mo/Tu/We/Th/Fr/Sa), as the reference client uses.
+  const days = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"] as const;
+  const day = days[now.getDay()] ?? "Mo";
   return `${day}${pad(now.getMonth() + 1)}${now.getFullYear()}${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}${pad(now.getMilliseconds(), 3)}`;
 }
 
 function headers(contentType: string, token = ""): Record<string, string> {
   const result: Record<string, string> = {
-    accept: "application/json, text/plain, */*",
-    "content-type": contentType,
-    "request-agent": "mobile",
-    deviceuniqueid: aesUtilEncrypt(JUMBLE1, DEVICE_ID),
-    apppackagename: aesUtilEncrypt(JUMBLE1, APP_PACKAGE),
-    appversion: APP_VERSION,
+    Accept: "application/json, text/plain, */*",
+    "Content-Type": contentType,
+    "Request-Agent": "mobile",
+    deviceUniqueId: aesUtilEncrypt(JUMBLE1, DEVICE_ID),
+    appPackageName: aesUtilEncrypt(JUMBLE1, APP_PACKAGE),
+    appVersion: APP_VERSION,
     appOS: "Android",
     appname: "BIS",
+    "User-Agent": "okhttp/4.9.2",
   };
-  if (token !== "") result["authorization"] = `Bearer ${token}`;
+  if (token !== "") result["Authorization"] = `Bearer ${token}`;
   return result;
 }
 
@@ -134,7 +136,9 @@ async function refreshToken(force = false): Promise<string> {
     signal: AbortSignal.timeout(45_000),
   });
   const body = await response.text();
-  if (response.status >= 400) throw new Error(`Token endpoint HTTP ${response.status}`);
+  if (response.status >= 400) {
+    throw new Error(`Token endpoint HTTP ${response.status}: ${body.slice(0, 180)}`);
+  }
   let token = body.trim();
   if (token.startsWith("{")) {
     try {
