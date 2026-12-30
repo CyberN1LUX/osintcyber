@@ -42,7 +42,7 @@ const SECTIONS = [
 
 function Disclaimer() {
   return (
-    <div className="mx-auto max-w-3xl px-4 pt-12 pb-24 sm:px-6 sm:pt-16 sm:pb-28">
+    <div className="page max-w-3xl">
       <div className="border-b border-glass-border pb-8">
         <p className="font-mono text-xs uppercase tracking-wider text-primary">Usage policy</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Disclaimer</h1>

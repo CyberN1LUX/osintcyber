@@ -5,6 +5,7 @@ import {
   Radio,
   ShieldCheck,
   Star,
+  Type,
 } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
@@ -59,7 +60,7 @@ const POINTS = [
 
 function About() {
   return (
-    <div className="mx-auto max-w-4xl px-4 pt-12 pb-24 sm:px-6 sm:pt-16 sm:pb-28">
+    <div className="page max-w-4xl">
       <div className="border-b border-glass-border pb-8">
         <p className="font-mono text-xs uppercase tracking-wider text-primary">System brief</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">About N1LUX OSINT</h1>
@@ -101,6 +102,63 @@ function About() {
           </Link>
         </div>
       </div>
+
+      <div className="mt-12 border-t border-glass-border pt-8">
+        <p className="font-mono text-xs uppercase tracking-wider text-primary">Design principles</p>
+        <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+          Design direction
+        </h2>
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+          The directory's visual direction follows the 10 design instructions from
+          <a
+            href="https://www.instagram.com/reel/DhfzY_JgYT-/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary hover:underline"
+          >
+            @kairvinbuilds
+          </a>
+          — "Your AI-built app doesn't have to look AI-built." Four are public; the rest come
+          via DM. Here's what's applied on this site:
+        </p>
+
+        <div className="mt-8 grid gap-4 lg:grid-cols-3">
+          {DESIGN_PRINCIPLES.map((principle) => (
+            <div
+              key={principle.title}
+              className="rounded-2xl border border-glass-border bg-card p-5"
+            >
+              <div className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-glass-border bg-background/60 text-primary mb-3">
+                <principle.icon className="size-4" aria-hidden />
+              </div>
+              <h3 className="text-sm font-semibold tracking-tight text-foreground">
+                {principle.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {principle.body}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
+
+const DESIGN_PRINCIPLES = [
+  {
+    icon: Type,
+    title: "Consistent typography, spacing and colors",
+    body: "One type scale (Inter), one spacing scale, one fixed dark palette — obsidian base with electric cyan accent — applied identically across every page and component.",
+  },
+  {
+    icon: Command,
+    title: "Keyboard-aware layouts",
+    body: "Ctrl K opens the command palette from anywhere. Shortcuts use a dedicated <kbd> style so they read as input, not decoration.",
+  },
+  {
+    icon: Star,
+    title: "Smooth microinteractions",
+    body: "Press-active scale-down on buttons, hover lifts on tool cards, reveal-on-scroll fade-ins, and a typing caret on result values — all respecting prefers-reduced-motion.",
+  },
+];

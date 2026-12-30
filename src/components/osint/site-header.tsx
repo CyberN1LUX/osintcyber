@@ -14,6 +14,7 @@ import {
   User,
   Wrench,
 } from "lucide-react";
+import { Kbd } from "@/components/ui/kbd";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -235,10 +236,8 @@ export function SiteHeader() {
             className="ml-auto hidden h-9 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-xl border border-glass-border bg-secondary px-3 text-sm text-muted-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring sm:flex sm:max-w-xs"
           >
             <Search className="size-4 shrink-0" aria-hidden />
-            <span className="min-w-0 flex-1 truncate text-left">Search tools</span>
-            <kbd className="shrink-0 rounded-md border border-glass-border px-1.5 py-0.5 font-mono text-[11px]">
-              Ctrl K
-            </kbd>
+            <span className="min-w-0 flex-1 truncate text-start">Search tools</span>
+            <Kbd>Ctrl K</Kbd>
           </button>
 
           <button

@@ -69,15 +69,15 @@ function ResetPasswordPage() {
     return (
       <div className="relative flex min-h-[calc(100vh-8rem)] items-center justify-center px-4 py-12 sm:px-6">
         <AuthDotBackdrop />
-        <div className="glass-strong relative z-10 w-full max-w-md p-6 text-center sm:p-8">
-          <span className="mx-auto inline-flex size-11 items-center justify-center rounded-lg border border-glass-border bg-secondary text-primary">
+        <div className="glass-strong relative z-10 w-full max-w-md p-6 text-start sm:p-8">
+          <span className="inline-flex size-11 items-center justify-center rounded-lg border border-glass-border bg-secondary text-primary">
             <KeyRound className="size-5" aria-hidden />
           </span>
           <h1 className="mt-4 text-xl font-semibold">Reset link expired or missing</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             Open the password reset link from your email, or request a new link below.
           </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-2">
+          <div className="mt-6 flex flex-wrap justify-start gap-2">
             <Button asChild className="rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
               <Link to="/login" search={{ mode: "forgot" }}>
                 Request reset link
@@ -119,14 +119,14 @@ function ResetPasswordPage() {
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 placeholder="At least 6 characters"
-                className="h-10 rounded-lg bg-secondary pr-10"
+                className="h-10 rounded-lg bg-secondary pe-10"
                 required
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? "Hide password" : "Show password"}
-                className="absolute right-2 top-1/2 inline-flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:text-foreground"
+                className="absolute end-2 top-1/2 inline-flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:text-foreground"
               >
                 {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
               </button>

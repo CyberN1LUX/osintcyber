@@ -128,7 +128,7 @@ export function ModernLoginSignup({
       <AuthDotBackdrop />
 
       <div className="glass-strong relative z-10 w-full max-w-md p-6 sm:p-8">
-        <div className="flex flex-col items-center text-center">
+        <div className="flex flex-col items-start text-start">
           <LogoMark className="size-10" />
           <span className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-primary/35 bg-primary/10 px-2.5 py-1 text-xs font-medium tabular-nums text-primary">
             <CoinIcon className="w-4 text-[10px]" />
@@ -217,7 +217,7 @@ export function ModernLoginSignup({
             </label>
             <div className="relative">
               <Mail
-                className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
                 aria-hidden
               />
               <Input
@@ -227,7 +227,7 @@ export function ModernLoginSignup({
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="you@example.com"
-                className="h-10 rounded-lg bg-secondary pl-9"
+                className="h-10 rounded-lg bg-secondary ps-9"
                 required
               />
             </div>
@@ -257,14 +257,14 @@ export function ModernLoginSignup({
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   placeholder="At least 6 characters"
-                  className="h-10 rounded-lg bg-secondary pr-10"
+                  className="h-10 rounded-lg bg-secondary pe-10"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-2 top-1/2 inline-flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:text-foreground"
+                  className="absolute end-2 top-1/2 inline-flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:text-foreground"
                 >
                   {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                 </button>
@@ -369,7 +369,7 @@ export function ModernLoginSignup({
           <button
             type="button"
             onClick={() => setMode("signin")}
-            className="mt-4 block w-full cursor-pointer text-center text-xs text-muted-foreground hover:text-foreground"
+            className="mt-4 block w-full cursor-pointer text-start text-xs text-muted-foreground hover:text-foreground"
           >
             Back to sign in
           </button>

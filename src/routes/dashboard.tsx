@@ -17,7 +17,7 @@ export const Route = createFileRoute("/dashboard")({
 
 function DashboardPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-12 pb-24 sm:px-6 sm:pt-16 sm:pb-28">
+    <div className="page max-w-6xl">
       <div className="flex items-baseline justify-between gap-4">
         <div>
           <p className="font-mono text-xs uppercase tracking-wider text-primary">Control panel</p>

@@ -14,7 +14,7 @@ export function ToolCard({ tool }: { tool: Tool }) {
     <article
       className={cn(
         "group relative flex h-full flex-col rounded-2xl border border-glass-border bg-card p-5 transition-all",
-        "hover:border-primary/40 hover:bg-card/90 hover:-translate-y-1",
+        "hover:border-primary/40 hover:bg-card/90 hover:-translate-y-1 active:scale-[0.98]",
         isLive ? "border-primary/20" : "border-transparent",
       )}
     >
@@ -31,7 +31,7 @@ export function ToolCard({ tool }: { tool: Tool }) {
       <button
         type="button"
         onClick={() => openTool(tool.id)}
-        className="flex flex-1 cursor-pointer flex-col items-start rounded-xl text-left after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-hidden focus-visible:after:outline-2 focus-visible:after:outline-ring"
+        className="flex flex-1 cursor-pointer flex-col items-start rounded-xl text-start after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-hidden focus-visible:after:outline-2 focus-visible:after:outline-ring"
       >
         <div className="flex w-full items-center gap-3 pr-10">
           <span

@@ -16,10 +16,10 @@ function draw(canvas: HTMLCanvasElement, bars: readonly ChartBar[]) {
 
   const styles = getComputedStyle(document.documentElement);
   const token = (name: string, fallback: string) => styles.getPropertyValue(name).trim() || fallback;
-  const primary = token("--primary", "#22d3ee");
-  const muted = token("--muted-foreground", "#8b93b0");
-  const text = token("--foreground", "#e6e9f5");
-  const grid = token("--glass-border", "rgba(255,255,255,0.10)");
+  const primary = token("--primary", "oklch(0.7 0.145 195)");
+  const muted = token("--muted-foreground", "oklch(0.62 0.02 260)");
+  const text = token("--foreground", "oklch(0.965 0.01 260)");
+  const grid = token("--glass-border", "oklch(1 0 0 / 8%)");
 
   const pad = { top: 22, right: 8, bottom: 30, left: 26 };
   const plotWidth = width - pad.left - pad.right;

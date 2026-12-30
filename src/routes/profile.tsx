@@ -202,8 +202,8 @@ function ProfilePage() {
   if (user === null) {
     return (
       <div className="mx-auto max-w-md px-4 pb-16 pt-16 sm:px-6 sm:pt-24">
-        <div className="glass-strong rounded-2xl p-6 text-center sm:p-8">
-          <span className="mx-auto inline-flex size-11 items-center justify-center rounded-lg border border-glass-border bg-secondary text-primary">
+        <div className="glass-strong rounded-2xl p-6 text-start sm:p-8">
+          <span className="inline-flex size-11 items-center justify-center rounded-lg border border-glass-border bg-secondary text-primary">
             <UserIcon className="size-5" aria-hidden />
           </span>
           <h1 className="mt-4 text-2xl font-bold tracking-tight">Sign in to view your profile</h1>
@@ -211,7 +211,7 @@ function ProfilePage() {
             Get {SIGNUP_BONUS_COINS} free coins when you sign up, plus +{DAILY_BONUS_COINS} daily
             bonus coins every day.
           </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-2">
+          <div className="mt-6 flex flex-wrap justify-start gap-2">
             <Button asChild className="rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
               <Link to="/login" search={{ redirect: "/profile" }}>
                 Sign in
@@ -233,7 +233,7 @@ function ProfilePage() {
   const hasCustomAvatar = typeof profile?.avatar_path === "string" && profile.avatar_path !== "";
 
   return (
-    <div className="mx-auto max-w-4xl px-4 pt-12 pb-24 sm:px-6 sm:pt-16 sm:pb-28">
+    <div className="page max-w-4xl">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-glass-border pb-6">
         <div>
           <p className="font-mono text-xs uppercase tracking-wider text-primary">Account ledger</p>

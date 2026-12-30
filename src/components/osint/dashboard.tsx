@@ -4,7 +4,6 @@ import { useMemo } from "react";
 
 import { useAuth } from "@/components/auth/auth-provider";
 import { Button } from "@/components/ui/button";
-import { CoinIcon } from "@/components/ui/coin-icon";
 import { SIGNUP_BONUS_COINS } from "@/lib/auth/account";
 import { getTool, TOOLS } from "@/lib/osint/tools";
 import { useOsint } from "./osint-provider";
@@ -17,12 +16,38 @@ const timeFormat = new Intl.DateTimeFormat("en", {
   minute: "2-digit",
 });
 
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-2xl border border-glass-border bg-card p-5">
+function Stat({
+  label,
+  value,
+  hint,
+  href,
+}: {
+  label: string;
+  value: string;
+  hint?: string;
+  href?: string;
+}) {
+  const content = (
+    <>
       <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">{label}</p>
-      <p className="mt-2 truncate text-2xl font-semibold tracking-tight tabular-nums">{value}</p>
-    </div>
+      <p className="mt-1 truncate text-2xl font-semibold tracking-tight tabular-nums">{value}</p>
+      {hint !== undefined && (
+        <p className="mt-0.5 truncate text-xs text-primary">{hint}</p>
+      )}
+    </>
+  );
+
+  if (href === undefined) {
+    return <div className="p-4">{content}</div>;
+  }
+
+  return (
+    <Link
+      to={href}
+      className="block p-4 rounded-lg border border-glass-border bg-card transition-colors hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-ring"
+    >
+      {content}
+    </Link>
   );
 }
 
@@ -55,32 +80,20 @@ export function Dashboard() {
 
   return (
     <div className="grid gap-4">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Link
-          to={user !== null ? "/profile" : "/login"}
-          className="flex items-center justify-between gap-3 rounded-2xl border border-glass-border bg-card p-5 transition-colors hover:border-primary/45 focus-visible:outline-2 focus-visible:outline-ring"
-        >
-          <div className="min-w-0">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-              {user !== null ? "Coin balance" : "Get started"}
-            </p>
-            <p className="mt-1.5 truncate text-2xl font-semibold tracking-tight tabular-nums">
-              {user !== null ? `${coins} Coins` : `${SIGNUP_BONUS_COINS} free coins`}
-            </p>
-            <p className="mt-0.5 truncate text-xs text-primary">
-              {user !== null
-                ? dailyBonusAvailable
-                  ? "Daily +5 bonus ready"
-                  : "Manage profile & wallet"
-                : "Sign in to claim"}
-            </p>
-          </div>
-          <CoinIcon className="w-8" />
-        </Link>
-        <Stat label="Lookups run" value={String(total)} />
-        <Stat label="Favorite tools" value={String(prefs.favorites.length)} />
-        <Stat label="Most used tool" value={top?.name ?? "None yet"} />
-      </div>
+      <section aria-labelledby="stats-heading">
+        <h2 id="stats-heading" className="sr-only">At a glance</h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Stat
+            href={user !== null ? "/profile" : "/login"}
+            label={user !== null ? "Coin balance" : "Get started"}
+            value={user !== null ? `${coins} Coins` : `${SIGNUP_BONUS_COINS} free coins`}
+            hint={user !== null ? (dailyBonusAvailable ? "Daily +5 bonus ready" : "Manage profile & wallet") : "Sign in to claim"}
+          />
+          <Stat label="Lookups run" value={String(total)} />
+          <Stat label="Favorite tools" value={String(prefs.favorites.length)} />
+          <Stat label="Most used tool" value={top?.name ?? "None yet"} />
+        </div>
+      </section>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <section className="rounded-2xl border border-glass-border bg-card p-5" aria-labelledby="recent-heading">
@@ -109,7 +122,7 @@ export function Dashboard() {
                     <button
                       type="button"
                       onClick={() => openTool(tool.id, entry.query)}
-                      className="grid w-full cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl px-3 py-3 text-left text-sm transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
+                      className="grid w-full cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl px-3 py-3 text-start text-sm transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
                     >
                       <tool.icon className="size-4 text-primary" aria-hidden />
                       <span className="min-w-0">

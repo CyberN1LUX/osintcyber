@@ -92,7 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "N1LUX OSINT intelligence directory: live phone, Aadhaar, PM-JAY, ration and family APIs plus sandboxed lookup previews.",
       },
-      { name: "theme-color", content: "#05080f" },
+      { name: "theme-color", content: "oklch(0.118 0.014 260)" },
       { name: "apple-mobile-web-app-title", content: "N1LUX OSINT" },
       { property: "og:site_name", content: "N1LUX OSINT" },
       { property: "og:type", content: "website" },

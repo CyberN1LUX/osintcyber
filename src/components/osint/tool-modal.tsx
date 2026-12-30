@@ -149,7 +149,7 @@ function ToolLookup({
 
   return (
     <>
-      <DialogHeader className="text-left">
+      <DialogHeader className="text-start">
         <div className="flex items-center gap-3 pr-8">
           <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-glass-border bg-secondary text-muted-foreground">
             <Icon className="size-4" aria-hidden />

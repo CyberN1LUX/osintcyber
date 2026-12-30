@@ -151,7 +151,7 @@ export function ResultCard({ result }: { result: LookupResult }) {
               <dt className="text-xs text-muted-foreground">{row.label}</dt>
               <dd
                 aria-label={row.value}
-                className="min-w-0 break-words text-right font-mono text-xs font-medium tabular-nums text-foreground"
+                className="min-w-0 break-words text-end font-mono text-xs font-medium tabular-nums text-foreground"
               >
                 <span className={row.typing ? "typing-caret" : undefined}>
                   {row.value.slice(0, row.shown)}

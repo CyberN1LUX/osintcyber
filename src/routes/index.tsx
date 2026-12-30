@@ -68,7 +68,7 @@ function Index() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-12 pb-24 sm:px-6 sm:pt-20 sm:pb-32">
+    <div className="page max-w-6xl">
       {/* Hero */}
       <section className="reveal mt-4 mb-16 px-4 sm:px-0 lg:mb-24">
         <div className="grid gap-4 lg:grid-cols-12 lg:items-center">

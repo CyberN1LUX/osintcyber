@@ -48,7 +48,7 @@ export function CommandPalette() {
                   onSelect={() => openTool(tool.id)}
                   className="cursor-pointer rounded-lg py-2.5"
                 >
-                  <tool.icon aria-hidden />
+                  <tool.icon className="size-4" aria-hidden />
                   <span>{tool.name}</span>
                   <CommandShortcut className="tracking-normal">
                     {getCategoryLabel(tool.category)}
